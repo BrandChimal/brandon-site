@@ -1,7 +1,12 @@
 // --- CONFIGURACIÓN DE ESTILOS GLOBALES Y FUENTES ---
 const GlobalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=Outfit:wght@300;400;500;600&display=swap');
+    /* Tipografía del Brandbook v2.0 (§03):
+       títulos = Athena · texto = Madani Arabic · datos = Cocomat Pro.
+       Son fuentes de pago: mientras no haya licencia web y archivos en /public/fonts,
+       se usan los respaldos web que fija el propio Brandbook:
+       Cormorant · Nunito Sans · Space Mono. */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Nunito+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap');
 
     :root {
       --carbon: #2D2926;
@@ -14,17 +19,22 @@ const GlobalStyles = () => (
       --taupe: #B8AFA6;
       --piedra: #8C8378;
       --current-calc-size-value: 50px;
+      --font-titulos: 'Athena', 'Cormorant', Georgia, serif;
+      --font-texto: 'Madani Arabic', 'Nunito Sans', system-ui, sans-serif;
+      --font-datos: 'Cocomat Pro', 'Space Mono', ui-monospace, monospace;
     }
 
     body {
       background-color: var(--carbon-deep);
       color: var(--crema);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-texto);
       /* Eliminado overflow-x: hidden global porque rompe los "position: sticky" */
     }
 
-    .font-outfit { font-family: 'Outfit', sans-serif; }
-    .font-azeret { font-family: 'Azeret Mono', monospace; }
+    /* Nombres de clase heredados: .font-outfit = títulos, .font-azeret = datos/etiquetas. */
+    .font-outfit { font-family: var(--font-titulos); }
+    .font-azeret { font-family: var(--font-datos); }
+    .font-dm { font-family: var(--font-texto); }
 
     /* --- UTILIDADES DE NEUMORFISMO Y GLASSMORPHISM --- */
     .glass-panel {
@@ -107,7 +117,7 @@ const GlobalStyles = () => (
 
     .menu-item a {
       color: var(--crema); font-size: 32px; font-weight: 500; position: relative; transition: color 0.3s ease;
-      font-family: 'Outfit', sans-serif;
+      font-family: var(--font-titulos);
     }
     .menu-item a:hover { color: var(--dorado); }
 

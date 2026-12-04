@@ -161,7 +161,7 @@ export default function PulsoApp() {
   };
 
   return (
-    <div className="min-h-screen text-[#2D2926] relative" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+    <div className="min-h-screen text-[#2D2926] relative" style={{ fontFamily: 'var(--font-texto)' }}>
       <GlobalStyles />
       <PulsoStyles />
 

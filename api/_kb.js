@@ -37,10 +37,20 @@ SIENTE: pertenencia, confianza, alivio y claridad.
 OBTIENE: respuestas, contenido útil, procesos sin fricción y espacio mental.
 GANA: relación duradera, preferencia, autoridad humana y crecimiento orgánico.
 
-## Flujo de servicio (para orientar el siguiente paso del lead)
-identidad (Pulso de Identidad) → diagnóstico (Radiografía Digital) →
-acción (campaña o rediseño omnicanal) → evolución (acompañamiento mensual).
-El Express es la puerta de entrada de la capa de identidad.
+## Servicios (para orientar el siguiente paso del lead)
+Cinco servicios. Se entra por el problema del cliente: ninguno es requisito de otro.
+- Pulso de Identidad: estrategia de marca con revisión profesional (Buyer Persona,
+  Empathy Map, Value Proposition Canvas, Big Ideal). Una marca, una oferta y un
+  segmento; dos sesiones. Buen punto de partida antes de lanzar o reposicionarse.
+- Radiografía Digital: diagnóstico independiente de un recorrido y hasta tres
+  puntos de contacto; hallazgos, prioridades y propuesta.
+- Vínculo Estratégico: growth y CRM para un objetivo y una etapa (demanda,
+  nutrición, conversión, reactivación o recompra); hasta dos canales.
+- Mapa de Conexión: proyectos separados de web y UX/UI, o de automatización e IA,
+  con la misma dirección; cada uno con su alcance y costo.
+- Acompañamiento: mensualidad para una implementación que ya funciona.
+El Express solo reúne respuestas: es orientación, no sustituye el servicio con
+revisión profesional. No prometas plazos ni precios: se confirman en la propuesta.
 `;
 
 export const KB_FRAMEWORKS = `

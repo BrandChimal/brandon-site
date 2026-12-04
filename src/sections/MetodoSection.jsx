@@ -3,9 +3,9 @@ import Button from '../components/Button';
 
 const MetodoSection = () => {
   const steps = [
-    { num: "01", title: "ENTENDER ANTES DE TOCAR", desc: "Antes de cambiar una sola pieza, se mapea cómo llega tu usuario, qué recibe en cada canal, dónde deja de avanzar y por qué.", tools: "Herramientas: auditoría de touchpoints, mapas de calor, flujos actuales." },
-    { num: "02", title: "RECONSTRUIR CON DIRECCIÓN", desc: "Lo que está roto se rediseña. Lo que falta se construye. Estrategia, diseño, automatización y tecnología — integrados.", tools: "Entregables: journey rediseñado, flujos automatizados." },
-    { num: "03", title: "MEDIR Y AJUSTAR", desc: "Todo lo implementado se mide. Lo que funciona se escala. Lo que no, se ajusta. No hay entrega sin seguimiento.", tools: "Indicadores: conversión, engagement, retención." }
+    { num: "01", title: "ENTENDER ANTES DE TOCAR", desc: "Antes de cambiar una sola pieza, reviso cómo llega tu cliente, qué recibe en cada canal, dónde deja de avanzar y por qué.", tools: "Herramientas: auditoría de touchpoints, mapas de calor, flujos actuales." },
+    { num: "02", title: "RECONSTRUIR CON DIRECCIÓN", desc: "Rediseño lo que está roto y construyo lo que falta. Estrategia, diseño, automatización y tecnología con la misma dirección.", tools: "Entregables: journey rediseñado, flujos automatizados." },
+    { num: "03", title: "MEDIR Y AJUSTAR", desc: "Mido lo que se implementa. Lo que funciona se escala y lo que no, se ajusta. Cada entrega tiene seguimiento.", tools: "Indicadores: conversión, engagement, retención." }
   ];
 
   return (
@@ -22,11 +22,11 @@ const MetodoSection = () => {
 
           <div className="relative z-20">
             <h2 className="font-outfit text-3xl md:text-[44px] font-medium text-[#FFF3C2] mb-4">
-              Esto no es casualidad. Es la Anatomía del Momento.
+              Así trabajo: la Anatomía del Momento.
             </h2>
-            <p className="text-[16px] md:text-[18px] text-[#E8DDB0] mb-6 md:mb-8">Diagnosticar, reconstruir, medir. Así funciona.</p>
+            <p className="text-[16px] md:text-[18px] text-[#E8DDB0] mb-6 md:mb-8">Entender, reconstruir, medir.</p>
             <p className="text-[15px] md:text-[16px] text-[#B8AFA6] leading-relaxed mb-12 md:mb-20 max-w-md">
-              Detrás de cada interacción que se siente natural, hay una visión integral que interconecta estrategia, tecnología, automatización y diseño de experiencia.
+              Una interacción que se siente natural tiene detrás estrategia, tecnología, automatización y diseño de experiencia trabajando juntos.
             </p>
 
             <div className="space-y-12 md:space-y-16">
@@ -54,8 +54,8 @@ const MetodoSection = () => {
             </div>
 
             <div className="pt-16 md:pt-20 border-t border-[#FFF3C2]/10 mt-12 md:mt-16">
-              <h3 className="font-outfit text-[20px] md:text-[22px] text-[#FFF3C2] mb-6">No es magia. Es un enfoque distinto.</h3>
-              <Button href="#pulso" className="w-full sm:w-auto !px-6 !py-3 text-sm">Quiero un diagnóstico →</Button>
+              <h3 className="font-outfit text-[20px] md:text-[22px] text-[#FFF3C2] mb-6">¿Quieres saber dónde se rompe la conexión?</h3>
+              <Button href="#contacto" className="w-full sm:w-auto !px-6 !py-3 text-sm">Quiero un diagnóstico →</Button>
             </div>
           </div>
         </div>

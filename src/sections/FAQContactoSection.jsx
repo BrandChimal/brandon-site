@@ -7,10 +7,11 @@ const FAQContactoSection = () => {
   const [openFaq, setOpenFaq] = useState(0);
 
   const faqs = [
-    { q: "¿Por qué un enfoque integrado en vez de especialistas separados?", a: "El problema más frecuente no es la falta de talento, es la desconexión. Cuando estrategia, diseño y tecnología se piensan juntos, nada se pierde en la traducción." },
-    { q: "¿Cuánto dura un proyecto típico?", a: "Un Pulso de Identidad toma 2-3 semanas. Una Radiografía Digital 4-6 semanas. Un Mapa de Conexión completo 3-5 meses." },
-    { q: "¿Qué pasa si ya tengo herramientas configuradas?", a: "No se trata de cambiar herramientas. Se trata de que las que ya tienes estén configuradas pensando en tu usuario, no en los defaults de fábrica." },
-    { q: "¿Puedo contratar solo el diagnóstico?", a: "Sí. La Radiografía Digital es un servicio independiente. Incluye diagnóstico + roadmap." }
+    { q: "¿Por qué un enfoque integrado en vez de especialistas separados?", a: "El problema más frecuente es la desconexión entre canales y proveedores. Cuando estrategia, diseño y tecnología se piensan juntos, el contexto no se pierde." },
+    { q: "¿Por dónde empiezo?", a: "Por el problema que quieres resolver. Ningún servicio es requisito de otro. Si tu marca va a lanzar o reposicionarse, el Pulso de Identidad suele ser el mejor punto de partida." },
+    { q: "¿Cuánto dura un proyecto típico?", a: "Depende del alcance. Un diagnóstico de un recorrido toma semanas; una implementación, meses. El calendario se confirma en la propuesta y empieza cuando están disponibles los materiales acordados." },
+    { q: "¿Qué pasa si ya tengo herramientas configuradas?", a: "Trabajo con las que ya tienes. Reviso que estén configuradas pensando en tu cliente y no solo con los ajustes de fábrica." },
+    { q: "¿Puedo contratar solo el diagnóstico?", a: "Sí. La Radiografía Digital es un servicio independiente. Incluye hallazgos, prioridades y una propuesta." }
   ];
 
   return (
