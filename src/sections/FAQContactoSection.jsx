@@ -12,7 +12,7 @@ const FAQContactoSection = () => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const body = `Nombre: ${d.get('nombre') || ''}\nEmail: ${d.get('email') || ''}\nTeléfono: ${d.get('telefono') || ''}\n\n${d.get('mensaje') || ''}`;
-    window.location.href = `mailto:brandonchimal01@gmail.com?subject=${encodeURIComponent('Conversemos')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hola@brandonchimal.com?subject=${encodeURIComponent('Conversemos')}&body=${encodeURIComponent(body)}`;
   };
 
   const faqs = [
@@ -70,8 +70,8 @@ const FAQContactoSection = () => {
             <div className="flex flex-col gap-3 md:gap-4">
               {[
                 { icon: "https://i.ibb.co/83Z4gL7/icon-calendly.jpg", text: "Calendly (sesión de 20 min)", tag: "CALENDLY", href: "https://calendly.com/brandonchimal" },
-                { icon: "https://i.ibb.co/rfzxGSTm/icon-whatsapp.jpg", text: "WhatsApp (mensaje directo)", tag: "WHATSAPP", href: "https://w.app/tppxdy" },
-                { icon: "https://i.ibb.co/mVX2dcv3/icon-email.jpg", text: "Email (directo)", tag: "EMAIL", href: "mailto:brandonchimal01@gmail.com" }
+                { icon: "https://i.ibb.co/rfzxGSTm/icon-whatsapp.jpg", text: "WhatsApp (mensaje directo)", tag: "WHATSAPP", href: "https://wa.me/525634554806" },
+                { icon: "https://i.ibb.co/mVX2dcv3/icon-email.jpg", text: "Email (directo)", tag: "EMAIL", href: "mailto:hola@brandonchimal.com" }
               ].map((link, i) => (
                 <a key={i} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="flex items-center gap-4 group p-2 hover:bg-[#1A1714]/40 rounded-xl transition-all duration-[600ms] border border-transparent hover:border-[#FFF3C2]/5 w-fit">
                   <img src={link.icon} alt={link.tag} className="w-8 h-8 rounded-[8px] border border-[#FFF3C2]/10 group-hover:border-[#FFF3C2]/30 transition-colors duration-[600ms]" />

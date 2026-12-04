@@ -13,7 +13,7 @@ const LeadMagnetSection = () => {
     const body = questions
       .map((item) => `${item.q}\n${(answers[item.id] || '').trim() || '(sin respuesta)'}`)
       .join('\n\n');
-    window.location.href = `mailto:brandonchimal01@gmail.com?subject=${encodeURIComponent('Solicitud de Pulso de Identidad')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:hola@brandonchimal.com?subject=${encodeURIComponent('Solicitud de Pulso de Identidad')}&body=${encodeURIComponent(body)}`;
   };
 
   const questions = [
