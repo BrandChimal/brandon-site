@@ -6,6 +6,15 @@ import Button from '../components/Button';
 const FAQContactoSection = () => {
   const [openFaq, setOpenFaq] = useState(0);
 
+  // El formulario no envía nada por sí mismo: prepara un correo con los datos
+  // para que la persona lo revise y lo envíe desde su aplicación de correo.
+  const prepararCorreo = (e) => {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const body = `Nombre: ${d.get('nombre') || ''}\nEmail: ${d.get('email') || ''}\nTeléfono: ${d.get('telefono') || ''}\n\n${d.get('mensaje') || ''}`;
+    window.location.href = `mailto:brandonchimal01@gmail.com?subject=${encodeURIComponent('Conversemos')}&body=${encodeURIComponent(body)}`;
+  };
+
   const faqs = [
     { q: "¿Por qué un enfoque integrado en vez de especialistas separados?", a: "El problema más frecuente es la desconexión entre canales y proveedores. Cuando estrategia, diseño y tecnología se piensan juntos, el contexto no se pierde." },
     { q: "¿Por dónde empiezo?", a: "Por el problema que quieres resolver. Ningún servicio es requisito de otro. Si tu marca va a lanzar o reposicionarse, el Pulso de Identidad suele ser el mejor punto de partida." },
@@ -60,11 +69,11 @@ const FAQContactoSection = () => {
             <h3 className="font-outfit text-[18px] md:text-[20px] text-[#FFF3C2] mb-4 md:mb-6">Otras formas de conectar</h3>
             <div className="flex flex-col gap-3 md:gap-4">
               {[
-                { icon: "https://i.ibb.co/83Z4gL7/icon-calendly.jpg", text: "Calendly (sesión de 20 min)", tag: "CALENDLY" },
-                { icon: "https://i.ibb.co/rfzxGSTm/icon-whatsapp.jpg", text: "WhatsApp (mensaje directo)", tag: "WHATSAPP" },
-                { icon: "https://i.ibb.co/mVX2dcv3/icon-email.jpg", text: "Email (directo)", tag: "EMAIL" }
+                { icon: "https://i.ibb.co/83Z4gL7/icon-calendly.jpg", text: "Calendly (sesión de 20 min)", tag: "CALENDLY", href: "https://calendly.com/brandonchimal" },
+                { icon: "https://i.ibb.co/rfzxGSTm/icon-whatsapp.jpg", text: "WhatsApp (mensaje directo)", tag: "WHATSAPP", href: "https://w.app/tppxdy" },
+                { icon: "https://i.ibb.co/mVX2dcv3/icon-email.jpg", text: "Email (directo)", tag: "EMAIL", href: "mailto:brandonchimal01@gmail.com" }
               ].map((link, i) => (
-                <a key={i} href="#" className="flex items-center gap-4 group p-2 hover:bg-[#1A1714]/40 rounded-xl transition-all duration-[600ms] border border-transparent hover:border-[#FFF3C2]/5 w-fit">
+                <a key={i} href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="flex items-center gap-4 group p-2 hover:bg-[#1A1714]/40 rounded-xl transition-all duration-[600ms] border border-transparent hover:border-[#FFF3C2]/5 w-fit">
                   <img src={link.icon} alt={link.tag} className="w-8 h-8 rounded-[8px] border border-[#FFF3C2]/10 group-hover:border-[#FFF3C2]/30 transition-colors duration-[600ms]" />
                   <span className="text-[13px] md:text-[14px] text-[#F5F1EB] group-hover:text-[#FFF3C2] transition-colors duration-[600ms]">{link.text}</span>
                 </a>
@@ -84,11 +93,12 @@ const FAQContactoSection = () => {
               </h3>
             </div>
 
-            <form className="space-y-4 md:space-y-5 w-full" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4 md:space-y-5 w-full" onSubmit={prepararCorreo}>
               <div className="relative group w-full">
                 <label className="absolute -top-2 left-4 bg-[#2D2926] px-1 text-[9px] md:text-[10px] text-[#B8AFA6] z-10 font-azeret uppercase">Nombre Completo</label>
                 <input
                   type="text"
+                  name="nombre"
                   placeholder="Tu nombre completo"
                   className="w-full bg-[#1A1714]/40 border border-[#B8AFA6]/20 rounded-xl px-5 py-4 text-[#F5F1EB] text-[14px] focus:outline-none focus:border-[#FFF3C2]/50 placeholder-[#8C8378] input-neumorphism"
                 />
@@ -100,6 +110,7 @@ const FAQContactoSection = () => {
                   <label className="absolute -top-2 left-4 bg-[#2D2926] px-1 text-[9px] md:text-[10px] text-[#B8AFA6] z-10 font-azeret uppercase">Email</label>
                   <input
                     type="email"
+                    name="email"
                     placeholder="tucorreo@empresa.com"
                     className="w-full bg-[#1A1714]/40 border border-[#B8AFA6]/20 rounded-xl px-5 py-4 text-[#F5F1EB] text-[14px] focus:outline-none focus:border-[#FFF3C2]/50 placeholder-[#8C8378] input-neumorphism"
                   />
@@ -109,6 +120,7 @@ const FAQContactoSection = () => {
                   <label className="absolute -top-2 left-4 bg-[#2D2926] px-1 text-[9px] md:text-[10px] text-[#B8AFA6] z-10 font-azeret uppercase">Teléfono</label>
                   <input
                     type="tel"
+                    name="telefono"
                     placeholder="Tu teléfono (opcional)"
                     className="w-full bg-[#1A1714]/40 border border-[#B8AFA6]/20 rounded-xl px-5 py-4 text-[#F5F1EB] text-[14px] focus:outline-none focus:border-[#FFF3C2]/50 placeholder-[#8C8378] input-neumorphism"
                   />
@@ -119,6 +131,7 @@ const FAQContactoSection = () => {
               <div className="relative group w-full">
                 <label className="absolute -top-2 left-4 bg-[#2D2926] px-1 text-[9px] md:text-[10px] text-[#B8AFA6] z-10 font-azeret uppercase">¿Qué necesitas?</label>
                 <textarea
+                  name="mensaje"
                   placeholder="Cuéntame sobre tu proyecto..."
                   rows="4"
                   className="w-full bg-[#1A1714]/40 border border-[#B8AFA6]/20 rounded-xl px-5 py-4 text-[#F5F1EB] text-[14px] focus:outline-none focus:border-[#FFF3C2]/50 placeholder-[#8C8378] resize-none input-neumorphism"
@@ -130,6 +143,9 @@ const FAQContactoSection = () => {
                 <Button className="w-full rounded-xl !py-4 font-medium text-[16px] tracking-wide" variant="primary">
                   Conversemos
                 </Button>
+                <p className="font-azeret text-[10px] text-[#8C8378] text-center">
+                  Se prepara un correo con estos datos; tú lo revisas y envías desde tu aplicación de correo.
+                </p>
               </div>
             </form>
           </div>
