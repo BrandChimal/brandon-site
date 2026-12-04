@@ -21,8 +21,8 @@ const EvidenciaSection = () => {
           >
             <div>
               <h3 className="font-azeret text-[48px] md:text-[72px] font-medium text-[#FFF3C2] mb-2 leading-none">+30%</h3>
-              <p className="font-azeret text-[10px] md:text-[11px] uppercase tracking-[2px] md:tracking-[3px] text-[#8C8378] mb-4">CONVERSIÓN LEAD → CLIENTE</p>
-              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed max-w-md">Flujos automatizados en la industria de reclutamiento y desarrollo organizacional. Leads que llegaban fríos empezaron a llegar listos.</p>
+              <p className="font-azeret text-[10px] md:text-[11px] uppercase tracking-[2px] md:tracking-[3px] text-[#8C8378] mb-4">CONVERSIÓN DE LEAD A MQL</p>
+              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed max-w-md">Con flujos automatizados, en e-commerce y HR. Más leads llegaron calificados a la conversación de venta.</p>
             </div>
             <div className="mt-8 pt-6 border-t border-[#FFF3C2]/10">
               <p className="text-[13px] md:text-[14px] italic text-[#E8DDB0] mb-4">"Enfocado en resultados y en mejorar la experiencia de los usuarios y clientes... impactando de manera positiva cada punto en el journey."</p>
@@ -41,7 +41,7 @@ const EvidenciaSection = () => {
             <div>
               <h3 className="font-azeret text-[48px] md:text-[72px] font-medium text-[#FFF3C2] mb-2 leading-none">+25%</h3>
               <p className="font-azeret text-[10px] md:text-[11px] uppercase tracking-[2px] md:tracking-[3px] text-[#8C8378] mb-4">CONVERSIONES REGIONALES</p>
-              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed">Estrategia inbound para LATAM y Europa. Comunicación adaptada a cada mercado — no traducida, reescrita.</p>
+              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed">Con estrategia inbound para LATAM y Europa. La comunicación se escribió para cada mercado en lugar de traducirse.</p>
             </div>
             <div className="mt-8 pt-6 border-t border-[#FFF3C2]/10">
               <p className="text-[13px] md:text-[14px] italic text-[#E8DDB0] mb-4">"Se percibió perfectamente el dominio de las herramientas más importantes para CRM y un vasto conocimiento de estrategias."</p>
@@ -70,8 +70,8 @@ const EvidenciaSection = () => {
           >
             <div>
               <h3 className="font-azeret text-[48px] md:text-[72px] font-medium text-[#FFF3C2] mb-2 leading-none">+20%</h3>
-              <p className="font-azeret text-[10px] md:text-[11px] uppercase tracking-[2px] md:tracking-[3px] text-[#8C8378] mb-4">COMPRA Y RECOMPRA</p>
-              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed">Optimización UX basada en comportamiento. Cross-selling y upselling integrados en el journey como parte natural.</p>
+              <p className="font-azeret text-[10px] md:text-[11px] uppercase tracking-[2px] md:tracking-[3px] text-[#8C8378] mb-4">TASA DE COMPRA</p>
+              <p className="text-[14px] md:text-[15px] text-[#B8AFA6] leading-relaxed">Con mejoras de UX/UI basadas en mapas de calor.</p>
             </div>
             <div className="mt-8 pt-6 border-t border-[#FFF3C2]/10">
               <p className="text-[13px] md:text-[14px] italic text-[#E8DDB0] mb-4">"Su destreza en la resolución de problemas y análisis de situaciones se destacaron como sus principales fortalezas."</p>
@@ -109,7 +109,7 @@ const EvidenciaSection = () => {
         </div>
 
         <p className="font-azeret text-[10px] md:text-[11px] text-[#8C8378] text-center mt-10 md:mt-12">
-          Resultados en industrias de reclutamiento y desarrollo organizacional, fintech y e-commerce.
+          Resultados logrados como parte de equipos en empleos anteriores (e-commerce, HR y fintech), no con clientes de esta consultoría.
         </p>
       </div>
     </section>

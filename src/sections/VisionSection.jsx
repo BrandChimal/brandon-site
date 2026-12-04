@@ -25,7 +25,7 @@ const VisionSection = () => {
             className="mb-10 md:mb-16"
           >
             <div className="inline-flex items-center gap-2 border border-[#6B2D3C]/20 rounded-full px-4 py-1.5 mb-6 md:mb-8">
-              <span className="font-azeret text-[9px] md:text-[10px] uppercase tracking-[2px] text-[#6B2D3C] font-medium">&gt; NUESTRA_VISIÓN</span>
+              <span className="font-azeret text-[9px] md:text-[10px] uppercase tracking-[2px] text-[#6B2D3C] font-medium">&gt; MI_ENFOQUE</span>
             </div>
 
             <h2 className="font-outfit text-3xl md:text-[56px] font-medium text-[#2D2926] leading-[1.1] mb-6 md:mb-8 max-w-lg">
@@ -49,7 +49,7 @@ const VisionSection = () => {
 
             <div className="border-l-[3px] border-[#6B2D3C] pl-5 md:pl-6 py-1 mb-6 md:mb-8 max-w-lg">
               <p className="text-[15px] md:text-[16px] text-[#2D2926] leading-relaxed font-medium">
-                El enfoque es distinto: entender primero a quién le habla la marca, poner a su usuario en el centro, y desde ahí decidir qué se construye.
+                Primero entiendo a quién le habla la marca y qué necesita esa persona. Desde ahí decido qué se construye.
               </p>
             </div>
           </motion.div>

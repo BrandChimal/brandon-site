@@ -5,6 +5,16 @@ import Button from '../components/Button';
 
 const LeadMagnetSection = () => {
   const [openQ, setOpenQ] = useState(null);
+  const [answers, setAnswers] = useState({});
+
+  // El Pulso Express no genera análisis automático: prepara un correo con las
+  // respuestas para que la persona lo revise y lo envíe desde su aplicación.
+  const solicitarPorCorreo = () => {
+    const body = questions
+      .map((item) => `${item.q}\n${(answers[item.id] || '').trim() || '(sin respuesta)'}`)
+      .join('\n\n');
+    window.location.href = `mailto:hola@brandonchimal.com?subject=${encodeURIComponent('Solicitud de Pulso de Identidad')}&body=${encodeURIComponent(body)}`;
+  };
 
   const questions = [
     { id: 1, q: "¿A quién le habla tu marca?", desc: "Define el Buyer Persona." },
@@ -24,7 +34,7 @@ const LeadMagnetSection = () => {
             Construye la base que hace posible cada momento.
           </h2>
           <p className="text-[15px] md:text-[16px] text-[#2D2926]/70">
-            Este es el primer paso para que cada mensaje y cada canal tenga una dirección clara.
+            Un buen punto de partida si tu marca va a lanzar o reposicionarse. Responde lo que puedas y lo revisamos juntos.
           </p>
         </div>
 
@@ -60,6 +70,8 @@ const LeadMagnetSection = () => {
                         className="w-full bg-[#F5F1EB] border border-[#EBE6DE] rounded-xl p-4 text-[#2D2926] text-[14px] focus:outline-none focus:border-[#6B2D3C]/30 focus:ring-1 focus:ring-[#6B2D3C]/30 mb-4 transition-all duration-[600ms] input-neumorphism"
                         rows="3"
                         placeholder="Escribe tu respuesta aquí..."
+                        value={answers[item.id] || ''}
+                        onChange={(e) => setAnswers({ ...answers, [item.id]: e.target.value })}
                       ></textarea>
                     </motion.div>
                   )}
@@ -68,13 +80,11 @@ const LeadMagnetSection = () => {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 items-center w-full">
-            <input
-              type="email"
-              placeholder="¿Dónde te enviamos tu Pulso Express?"
-              className="flex-1 w-full bg-white border border-[#EBE6DE] rounded-full px-5 md:px-6 py-4 text-[#2D2926] text-sm focus:outline-none focus:border-[#6B2D3C]/50 focus:ring-1 focus:ring-[#6B2D3C]/50 transition-all duration-[600ms] placeholder-[#8C8378] input-neumorphism"
-            />
-            <Button className="w-full sm:w-auto !px-8 shadow-none text-sm md:text-base">Hacer mi Pulso Express</Button>
+          <div className="flex flex-col items-center gap-3 w-full">
+            <Button onClick={solicitarPorCorreo} className="w-full sm:w-auto !px-8 shadow-none text-sm md:text-base">Solicitar Pulso por correo</Button>
+            <p className="font-azeret text-[10px] text-[#8C8378] text-center max-w-md">
+              Se prepara un correo con tus respuestas. Tú lo revisas y lo envías; este sitio no genera análisis automáticamente.
+            </p>
           </div>
         </motion.div>
       </div>

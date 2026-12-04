@@ -59,7 +59,7 @@ const Hero = () => {
 
       <motion.div style={{ opacity: opacityFade }} className="absolute bottom-0 w-full bg-[#1A1714]/95 border-t border-[#FFF3C2]/10 backdrop-blur-md py-4 z-20 hidden md:block">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center font-azeret text-[11px] uppercase tracking-[2px]">
-          <span className="text-[#E8DDB0]">+30% CONVERSIÓN</span>
+          <span className="text-[#E8DDB0]">+30% LEAD → MQL</span>
           <span className="text-[#8C8378]">|</span>
           <span className="text-[#B8AFA6]">LATAM · EUROPA</span>
           <span className="text-[#8C8378]">|</span>

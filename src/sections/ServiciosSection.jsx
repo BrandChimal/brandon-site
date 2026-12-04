@@ -8,11 +8,11 @@ const ServiciosSection = () => {
   const x = useTransform(scrollYProgress, [0, 1], ["0%", "-65%"]);
 
   const services = [
-    { id: "01", title: "Pulso de Identidad", desc: "Define quién es tu marca, a quién le habla y por qué importa. Sin esta base, nada de lo demás tiene punto de referencia." },
-    { id: "02", title: "Radiografía Digital", desc: "Muestra exactamente dónde se rompe la conexión con tu audiencia — y qué te está costando." },
-    { id: "03", title: "Vínculo Estratégico", desc: "Una campaña con objetivo claro, diseñada y ejecutada de punta a punta en los canales que apliquen." },
-    { id: "04", title: "Mapa de Conexión", desc: "Toda tu comunicación alineada. Todos tus canales hablando el mismo idioma. Toda la tecnología funcionando como una." },
-    { id: "05", title: "Acompañamiento", desc: "Lo que funciona se escala. Lo que no, se ajusta. Mes a mes, con contexto completo." },
+    { id: "01", title: "Pulso de Identidad", desc: "Estrategia de marca con revisión profesional: Buyer Persona, Empathy Map, Value Proposition Canvas y Big Ideal. Una marca, una oferta y un segmento, en dos sesiones." },
+    { id: "02", title: "Radiografía Digital", desc: "Reviso un recorrido de tu cliente y hasta tres puntos de contacto. Te entrego hallazgos, prioridades y una propuesta." },
+    { id: "03", title: "Vínculo Estratégico", desc: "Growth y CRM para un objetivo y una etapa: atraer, nutrir, convertir o hacer que tu cliente vuelva. Hasta dos canales y tres flujos." },
+    { id: "04", title: "Mapa de Conexión", desc: "Web y UX/UI, o automatización e IA, como proyectos separados con la misma dirección. Cada uno con su propio alcance y costo." },
+    { id: "05", title: "Acompañamiento", desc: "Una mensualidad para mejorar lo que ya funciona. Capacidad, entregables y tiempos de respuesta acordados por escrito." },
   ];
 
   return (
@@ -26,7 +26,7 @@ const ServiciosSection = () => {
           <div className="max-w-7xl mx-auto px-6 w-full mb-16 relative z-10">
             <span className="font-azeret text-[12px] uppercase text-[#E8DDB0] block mb-4 tracking-widest">Servicios</span>
             <h2 className="font-outfit text-[44px] text-[#FFF3C2] max-w-2xl leading-[1.1] mb-6">
-              Lo que se construye en cada etapa depende de lo que tu marca necesita.
+              Empiezas por el servicio que resuelve tu problema. Ninguno es requisito de otro.
             </h2>
           </div>
 
@@ -62,7 +62,7 @@ const ServiciosSection = () => {
         <div className="px-6 relative z-10 mb-8">
           <span className="font-azeret text-[10px] uppercase text-[#E8DDB0] block mb-3 tracking-widest">Servicios</span>
           <h2 className="font-outfit text-3xl font-medium text-[#FFF3C2] leading-[1.1]">
-            Lo que se construye depende de lo que tu marca necesita.
+            Empiezas por lo que resuelve tu problema. Ninguno es requisito de otro.
           </h2>
         </div>
 

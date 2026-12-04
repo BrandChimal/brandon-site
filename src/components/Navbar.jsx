@@ -39,6 +39,7 @@ const Navbar = () => {
                   {item}
                 </a>
               ))}
+              <a href="/sobre-mi/" className="text-[#F5F1EB] hover:text-[#FFF3C2] transition-colors duration-[600ms]">Sobre mí</a>
               <Button href="#contacto" className="!px-6 !py-2 text-sm">Hablar directo →</Button>
             </div>
 
@@ -66,6 +67,7 @@ const Navbar = () => {
             <li className="menu-item"><a href="#metodo" onClick={toggleMenu}>Método</a></li>
             <li className="menu-item"><a href="#resultados" onClick={toggleMenu}>Resultados</a></li>
             <li className="menu-item"><a href="#servicios" onClick={toggleMenu}>Servicios</a></li>
+            <li className="menu-item"><a href="/sobre-mi/">Sobre mí</a></li>
             <li className="menu-item"><a href="#contacto" onClick={toggleMenu}>Contacto</a></li>
           </ul>
         </div>
