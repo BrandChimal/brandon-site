@@ -1,0 +1,35 @@
+/* ===== Pulido 21-dic-2026: errores visuales, narrativa y uniones líquidas ===== */
+
+/* Uniones líquidas entre secciones: la sección siguiente entra con el mismo borde curvo
+   de las capas del menú y se aplana conforme sube (ligado al scroll, sin transición propia). */
+.bc-seam{position:relative;height:0;z-index:6;pointer-events:none}
+.bc-seam i,.bc-seam b{position:absolute;left:0;right:0;bottom:-1px;transform-origin:50% 100%;
+  border-radius:50% 50% 0 0/100% 100% 0 0;will-change:transform}
+.bc-seam i{height:22vh;background:var(--a);transform:scaleY(var(--k2,1))}
+.bc-seam b{height:14vh;background:var(--c);transform:scaleY(var(--k,1))}
+@media(prefers-reduced-motion:reduce){.bc-seam{display:none}}
+
+/* Hero: línea que dice qué hago, sobre el botón */
+#s-hero .hero-bottom{bottom:10%;flex-direction:column;align-items:flex-start;gap:20px}
+#s-hero .hero-lead{margin:0;max-width:30ch;font:400 clamp(15px,1.15vw,18px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;
+  color:rgba(245,241,235,.92);text-shadow:0 1px 18px rgba(18,12,14,.55);animation:heroCta_hero .7s var(--ease) .1s both}
+#s-hero .hero-action{animation-delay:.28s}
+@media(prefers-reduced-motion:reduce){#s-hero .hero-lead{animation:none}}
+
+/* Lo que me hace diferente: nada encimado sobre el texto */
+#s-dif .watermark{display:none}
+#s-dif .eyebrow{border:0;background:rgba(255,243,194,.08)}
+#s-dif .eyebrow span{letter-spacing:.22em}
+#s-dif .intro-lead{position:relative;z-index:2;margin:3.5vh 0 0;max-width:44ch;
+  font:400 clamp(15px,1.15vw,18px)/1.6 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.82)}
+#s-dif .intro-meta{margin-top:3.5vh}
+#s-dif .p-meta .text::before{content:"";position:absolute;inset:-34% -20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(26,23,20,.96) 68%,rgba(26,23,20,0))}
+.is-vertical #s-dif .p-meta .text::before{display:none}
+
+/* Growth Marketing: el resplandor de la columna se cortaba en un recuadro */
+#s-gm .col::before{background:radial-gradient(50% 45% at 72% 32%,rgba(255,243,194,.95),rgba(255,243,194,0) 72%),
+  radial-gradient(38% 30% at 36% 64%,rgba(235,230,222,.85),rgba(235,230,222,0) 72%)}
+
+/* Contacto: el rótulo quedaba debajo del menú */
+#s-cl .ui{padding-top:calc(var(--nav) + clamp(22px,4.5vh,52px))}
