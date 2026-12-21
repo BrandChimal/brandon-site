@@ -32,37 +32,24 @@ document.querySelectorAll('#s-dif a[href="#conversar"]').forEach(a=>a.addEventLi
 
 /* ===== Segunda ronda (21-dic) ===== */
 
-/* --- hero: el texto se retira por pasos, el retrato va al centro y las fichas se ordenan en fila --- */
+/* --- hero: progreso propio; funciona con cualquier alto de ventana --- */
 const hs=document.querySelector('#s-hero .hero-scene'),ht=document.querySelector('#s-hero .hero-track');
-if(hs&&ht){
-  const stage=hs.querySelector('.hero-stage');let chips=[...hs.querySelectorAll('.hero-chip')];
-  const V=['--a','--f','--e1','--e2','--e3','--e4','--c'];let hq=false,last='';
-  const pic=hs.querySelector('.hero-card img');
-  if(pic){const amb=document.createElement('div');amb.className='hero-amb';amb.setAttribute('aria-hidden','true');hs.prepend(amb);
-    const paint=()=>{amb.style.backgroundImage='url("'+pic.currentSrc+'")';requestAnimationFrame(()=>amb.classList.add('on'))};
-    pic.complete?paint():pic.addEventListener('load',paint,{once:true})}
+if(hs&&ht){let hq=false,last='';
   const off=()=>rm.matches||ht.classList.contains('still')||ht.offsetHeight<innerHeight*1.5;
-  const measure=()=>{if(!stage)return;
-    const keep=V.map(v=>hs.style.getPropertyValue(v));V.forEach(v=>hs.style.setProperty(v,'0'));
-    hs.style.setProperty('--mx','0');hs.style.setProperty('--my','0');
-    const s=hs.getBoundingClientRect(),k=stage.getBoundingClientRect(),vh=s.height,cx=s.left+s.width/2;
-    hs.style.setProperty('--kx',(cx-(k.left+k.width/2)).toFixed(1)+'px');hs.style.setProperty('--ky',(s.top+vh*.44-(k.top+k.height/2)).toFixed(1)+'px');
-    chips=chips.map(c=>[c,c.getBoundingClientRect().left]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);/* la fila conserva el orden de izquierda a derecha: nadie se cruza */
-    const rs=chips.map(c=>c.getBoundingClientRect()),gap=12,total=rs.reduce((t,r)=>t+r.width,0)+gap*(rs.length-1);
-    let x=cx-total/2;const y=s.top+vh*.875;
-    if(total<s.width-48)chips.forEach((c,i)=>{c.style.setProperty('--dx',(x-rs[i].left).toFixed(1)+'px');c.style.setProperty('--dy',(y-(rs[i].top+rs[i].height/2)).toFixed(1)+'px');x+=rs[i].width+gap});
-    else{/* ventana angosta: dos filas */
-      const rows=[rs.slice(0,3),rs.slice(3)];let n=0;rows.forEach((row,ri)=>{const w=row.reduce((t,r)=>t+r.width,0)+gap*(row.length-1);let xx=cx-w/2;
-        row.forEach(r=>{const c=chips[n++];c.style.setProperty('--dx',(xx-r.left).toFixed(1)+'px');c.style.setProperty('--dy',(s.top+vh*(.845+ri*.07)-(r.top+r.height/2)).toFixed(1)+'px');xx+=r.width+gap})})}
-    V.forEach((v,i)=>hs.style.setProperty(v,keep[i]||'0'));last='';hero()};
   const hero=()=>{hq=false;const r=ht.getBoundingClientRect();if(r.bottom<-40)return;
-    const u=off()?0:clamp(-r.top/innerHeight,0,3);
-    const vals=[ease(clamp((u-.24)/.46)),ease(clamp((u-.14)/.34)),clamp(u/.1),clamp((u-.03)/.1),clamp((u-.06)/.1),clamp((u-.09)/.1),clamp((u-.95)/1)];
-    const key=vals.map(v=>v.toFixed(4)).join();if(key===last)return;last=key;
-    V.forEach((v,i)=>hs.style.setProperty(v,vals[i].toFixed(4)));hs.classList.toggle('is-away',vals[5]>.5)};
+    const u=off()?0:clamp(-r.top/innerHeight,0,3),q=ease(clamp(u/.52)),c=clamp((u-.6)/1);
+    const key=q.toFixed(4)+c.toFixed(4);if(key===last)return;last=key;
+    hs.style.setProperty('--q',q.toFixed(4));hs.style.setProperty('--c',c.toFixed(4));hs.classList.toggle('is-away',q>.4)};
   const askH=()=>{if(!hq){hq=true;requestAnimationFrame(hero)}};
-  addEventListener('scroll',askH,{passive:true});addEventListener('resize',measure);
-  new ResizeObserver(measure).observe(ht);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);measure()}
+  const nb=hs.querySelector('.name-back'),nf=hs.querySelector('.name-front');
+  const mid=()=>{if(nb&&nf)hs.style.setProperty('--sh',((nb.offsetWidth-nf.offsetWidth)/2).toFixed(1)+'px')};
+  mid();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mid);
+  addEventListener('scroll',askH,{passive:true});addEventListener('resize',()=>{mid();askH()});new ResizeObserver(askH).observe(ht);hero()}
+
+/* --- Mi esencia: las losetas entran por pasos cuando el mosaico asoma --- */
+const stack=document.querySelector('#s-es .is-bento .e6-stack');
+if(stack){if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
+  else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){stack.classList.add('in');o.disconnect()}}),{threshold:.18}).observe(stack)}
 
 /* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */
 const links=document.querySelector('#s-nav .nv .links');

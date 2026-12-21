@@ -100,73 +100,69 @@
 .is-vertical #s-dif .place-text{width:84vw}
 .is-vertical #s-dif .place::after{display:none}
 
-/* ===== Hero (cuarta ronda, 21-dic), compuesto desde la carpeta Inspiración de Drive («04 Landings y homes») =====
-   Referencias: portada «Robert Long» y «Carlos Mendoza» (nombre junto al retrato sobre fondo oscuro), «Fitup» (persona con
-   fichas de vidrio flotando), centro de consultoría (titular a la izquierda, persona a la derecha), olas de «IV ASAP» y «Lymcoin».
-   Retrato grande dentro de una forma líquida con una mancha vino detrás; cinco fichas de vidrio con las áreas de trabajo.
-   Al bajar: el texto se retira por pasos, el retrato va al centro, las fichas se ordenan en fila y Mi esencia sube como ola. */
-#s-hero #inicio.hero-track{height:295svh}
-#s-hero #inicio .hero-scene{position:sticky;top:0;height:100svh;min-height:0;--a:0;--f:0;--e1:0;--e2:0;--e3:0;--e4:0;--c:0}
+/* ===== Hero (quinta ronda, 21-dic): la composición original de Chimal (nombre en capas con el retrato), ahora con
+   movimiento en cualquier alto de ventana. La escena original se apagaba por debajo de 730 px de alto. ===== */
+#s-hero #inicio.hero-track{height:260svh}
+#s-hero #inicio .hero-scene{position:sticky;top:0;height:100svh;min-height:0;--q:0;--c:0}
 #s-hero #inicio.hero-track.still{height:auto}
 #s-hero #inicio.still .hero-scene{position:relative;min-height:560px}
-#s-hero .scene-background{display:none}
-#s-hero .hero-amb{position:absolute;left:50%;top:50%;width:26vw;height:26svh;margin:-13svh 0 0 -13vw;z-index:-3;pointer-events:none;
-  background:center 30%/cover no-repeat;filter:blur(13px) saturate(.7) brightness(.6);transform:scale(4.6);opacity:0;transition:opacity 1.4s ease}
-#s-hero .hero-amb.on{opacity:1}
+#s-hero .scene-background{background-attachment:scroll}
 #s-hero .progress-mark{display:none}
+/* Estructura (quinta ronda): cartel centrado. Retrato al centro, el nombre en UNA línea que cruza la pantalla por delante
+   («Robert Long», «Itaú» de 04 Landings) y una barra de vidrio abajo con la línea y el botón (fichas de vidrio de «Fitup»,
+   paneles de 01 UI glass). Ya no hay columna de texto a un lado y foto al otro. */
+#s-hero .portrait-plane{left:calc(50% - 530px)}
+#s-hero .name-back,#s-hero .name-front{top:auto;bottom:calc(8% + 118px);z-index:4;white-space:nowrap}
+#s-hero .name-back h1,#s-hero .name-front .word-title{font-family:'Outfit',sans-serif;font-weight:400;font-size:clamp(64px,10.4vw,190px);line-height:.9;letter-spacing:-.06em;color:rgb(243,231,215);text-shadow:0 10px 44px rgba(30,16,24,.55)}
+#s-hero .name-back{left:auto;right:calc(50% - var(--sh,0px));padding-right:clamp(10px,1.5vw,28px)}
+#s-hero .name-front{left:calc(50% + var(--sh,0px));padding-left:clamp(10px,1.5vw,28px)}
+/* al bajar el nombre se abre: «Brandon» sale a la izquierda y «Chimal.» a la derecha; el retrato se acerca; la barra baja y se apaga */
+#s-hero .name-back{transform:translate3d(calc(var(--q)*-62vw + var(--mx)*-14px),calc(var(--my)*-8px - var(--c)*8svh),0);opacity:calc(1 - var(--q)*1.05)}
+#s-hero .name-front{transform:translate3d(calc(var(--q)*62vw + var(--mx)*14px),calc(var(--my)*-8px - var(--c)*8svh),0);opacity:calc(1 - var(--q)*1.05)}
+#s-hero .portrait-plane{transform:translate3d(calc(var(--mx)*8px),calc(var(--q)*3vh + var(--my)*6px - var(--c)*8svh),0) scale(calc(1 + var(--q)*.2));transform-origin:50% 30%}
+#s-hero .hero-bottom{left:50%;right:auto;bottom:8%;width:min(1080px,88%);box-sizing:border-box;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;
+  padding:14px 14px 14px 30px;border-radius:26px;background:linear-gradient(135deg,rgba(92,58,72,.46),rgba(48,34,41,.5));
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:inset 1px 1px 0 rgba(255,240,230,.16),inset -1px -1px 0 rgba(10,4,8,.3),0 26px 60px -24px rgba(10,5,8,.85);
+  transform:translate3d(-50%,calc(var(--q)*70px),0);opacity:calc(1 - var(--q)*2.4);animation:heroDock 1s var(--ease) .5s both}
+@keyframes heroDock{from{opacity:0;transform:translate3d(-50%,46px,0);filter:blur(10px)}}
+#s-hero .hero-lead{margin:0;max-width:none;font:400 clamp(15px,1.15vw,18px)/1.5 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.94);animation:heroCta_hero .8s var(--ease) .85s both}
+#s-hero .hero-action{flex:none;animation-delay:1.05s}
+#s-hero .hero-scene.is-away .hero-bottom{pointer-events:none}
+#s-hero .motion-toggle{bottom:10px}
+@media(prefers-reduced-motion:reduce){#s-hero .hero-bottom{animation:none}}
 
-#s-hero .hero-col{position:absolute;left:7vw;top:50%;width:min(38vw,600px);transform:translateY(-46%);z-index:5;display:flex;flex-direction:column;align-items:flex-start}
-#s-hero .hero-eyebrow{margin:0 0 3svh;opacity:calc(1 - var(--e1));transform:translate3d(calc(var(--e1)*-56px),0,0)}
-#s-hero .hero-eyebrow .hi{padding:9px 14px;border-radius:999px;background:rgba(255,243,194,.1);font:500 10.5px/1 'Cocomat Pro','Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#E8DDB0}
-#s-hero .hero-name{margin:0;font:400 clamp(46px,4.4vw,64px)/.98 'Outfit',sans-serif;letter-spacing:-.04em;color:#F3E7D7}
-#s-hero .hero-name .w{display:block;opacity:calc(1 - var(--e2));transform:translate3d(calc(var(--e2)*-70px),0,0)}
-#s-hero .hero-name .w2{color:#FFF3C2;opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-70px),0,0)}
-#s-hero .hero-lead{margin:3.2svh 0 0;max-width:32ch;font:400 clamp(16px,1.3vw,20px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.92);
-  opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-56px),0,0)}
-#s-hero .hero-go{margin-top:4.2svh;opacity:calc(1 - var(--e4));transform:translate3d(calc(var(--e4)*-56px),0,0)}
-#s-hero .hero-scene.is-away .hero-go{pointer-events:none}
-#s-hero .hero-action{animation:none}
-#s-hero .hi{display:inline-block;animation:bcHeroIn .95s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i,0)*.15s) both}
-#s-hero .hero-name .hi{animation-delay:calc(.38s + var(--w,0)*.1s)}
-@keyframes bcHeroIn{from{opacity:0;filter:blur(12px);transform:translate3d(0,22px,0)}to{opacity:1;filter:blur(0);transform:none}}
-
-#s-hero .hero-stage{position:absolute;right:11vw;top:50%;width:min(58svh,36vw);aspect-ratio:4/5;margin-top:calc(min(58svh,36vw)*-.625 + 5svh);z-index:3}
-#s-hero .hero-blob{position:absolute;inset:-6% -13% -4% -15%;border-radius:58% 42% 47% 53%/44% 56% 44% 56%;
-  background:radial-gradient(90% 80% at 30% 22%,#8A3B4F,#6B2D3C 46%,#3F1A24 100%);box-shadow:0 60px 110px -50px rgba(14,6,10,.9);
-  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*14px),calc(var(--f)*var(--ky,0px) + var(--my)*10px - var(--c)*9svh),0) rotate(calc(-9deg + var(--a)*46deg)) scale(calc(1 - var(--f)*.2));
-  animation:bcBlobIn 1.5s cubic-bezier(.22,1,.36,1) .15s both;will-change:transform}
-#s-hero .hero-glow{position:absolute;right:-22%;top:-14%;width:62%;aspect-ratio:1;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,243,194,.34),rgba(255,243,194,0));
-  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*26px),calc(var(--f)*var(--ky,0px) + var(--my)*18px - var(--c)*9svh),0)}
-@keyframes bcBlobIn{from{opacity:0;transform:rotate(-34deg) scale(.7)}to{opacity:1}}
-#s-hero .hero-card{position:absolute;inset:0;
-  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*-10px),calc(var(--f)*var(--ky,0px) + var(--my)*-8px - var(--c)*9svh),0) scale(calc(1 - var(--f)*.16));will-change:transform}
-#s-hero .hero-card-in{width:100%;height:100%;overflow:hidden;border-radius:calc(46% + var(--f)*8%) calc(54% - var(--f)*8%) calc(42% + var(--f)*10%) calc(58% - var(--f)*10%)/calc(50% - var(--f)*6%) calc(44% + var(--f)*8%) calc(56% - var(--f)*8%) calc(50% + var(--f)*6%);
-  box-shadow:0 50px 90px -42px rgba(18,8,13,.9);animation:bcCardIn 1.3s cubic-bezier(.22,1,.36,1) .4s both}
-#s-hero .hero-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 26%;transform:scale(calc(1.14 - var(--a)*.1));will-change:transform}
-@keyframes bcCardIn{from{opacity:0;transform:translate3d(0,44px,0) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
-
-#s-hero .hero-chips{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:2}
-#s-hero .hero-chip{position:absolute;left:var(--x);top:var(--y);white-space:nowrap;
-  transform:translate3d(calc(var(--a)*var(--dx,0px) + var(--mx)*var(--d,18px)),calc(var(--a)*var(--dy,0px) + var(--my)*var(--d,18px) - var(--c)*9svh),0);will-change:transform}
-#s-hero .hero-chip .hi{display:inline-flex;align-items:center;gap:9px;padding:11px 17px 11px 14px;border-radius:999px;
-  font:500 13.5px/1 'Madani Arabic','Nunito Sans',sans-serif;color:#F5F1EB;background:rgba(58,36,44,.56);
-  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
-  box-shadow:inset 1px 1px 0 rgba(255,243,194,.26),inset -1px -1px 0 rgba(0,0,0,.28),0 16px 30px -14px rgba(10,4,7,.75);
-  animation:bcChipIn .9s cubic-bezier(.22,1,.36,1) calc(1.05s + var(--i,0)*.16s) both}
-#s-hero .hero-chip i{width:7px;height:7px;border-radius:50%;background:#FFF3C2;box-shadow:0 0 10px rgba(255,243,194,.7)}
-@keyframes bcChipIn{from{opacity:0;filter:blur(8px);transform:translate3d(0,18px,0) scale(.86)}to{opacity:1;filter:blur(0);transform:none}}
-#s-hero .c1{--x:-30%;--y:16%;--d:26px}
-#s-hero .c2{--x:90%;--y:15%;--d:-20px}
-#s-hero .c3{--x:-34%;--y:66%;--d:-28px}
-#s-hero .c4{--x:97%;--y:54%;--d:32px}
-#s-hero .c5{--x:58%;--y:97%;--d:-16px}
-@media (max-width:1100px){#s-hero .hero-stage{right:9vw;width:min(54svh,34vw);margin-top:calc(min(54svh,34vw)*-.625 + 5svh)}#s-hero .c1{--x:-20%}#s-hero .c3{--x:-24%}#s-hero .c4{--x:78%}#s-hero .c2{--x:70%}}
 /* Mi esencia sube encima del hero fijo; su primera tarjeta llega pegada a la cortina */
 .bc-seam.hero-seam{margin-top:-100svh}
 #s-hero:has(.hero-track.still)+.bc-seam.hero-seam{margin-top:0}
 #s-es{position:relative;z-index:6}
-#s-es .e6{padding-top:8svh}
 @media (max-height:519px){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:520px}.bc-seam.hero-seam{margin-top:0}}
-@media(prefers-reduced-motion:reduce){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:560px}
-  #s-hero .hi,#s-hero .hero-card-in,#s-hero .hero-blob{animation:none}#s-hero .hero-card,#s-hero .hero-card img,#s-hero .hero-blob,#s-hero .hero-chip,#s-hero .hero-glow{transform:none!important}}
+@media(prefers-reduced-motion:reduce){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:560px}#s-hero .hero-lead{animation:none}}
+
+/* ===== Mi esencia en mosaico (quinta ronda). Referencias de «01 UI glass y estilo suave»: «Good morning», «Vision Pro» y «Climat.co»
+   (losetas de vidrio de distinto tamaño dentro de una misma vista). Antes eran tres tarjetas de pantalla completa apiladas,
+   con el dibujo en un lado y casi todo lo demás vacío. ===== */
+@media (min-width:768px){
+#s-es .e6.is-bento{padding:calc(84px + 5svh) 0 calc(12svh + 13vh)}
+#s-es .is-bento .e6-stack{width:min(1240px,calc(100% - 96px));height:max(460px,min(76svh,720px));display:grid;grid-template-columns:1.22fr 1fr;grid-template-rows:1fr 1fr;gap:18px}
+#s-es .is-bento .e6-card{position:relative;top:auto;height:auto;margin:0;border-radius:32px;
+  transform:translate3d(0,calc((1 - var(--in,0))*70px),0) scale(calc(.96 + var(--in,0)*.04));opacity:var(--in,0);filter:blur(calc((1 - var(--in,0))*10px));
+  transition:transform 1s var(--ease),opacity .9s var(--ease),filter .9s var(--ease),box-shadow .7s var(--ease);transition-delay:calc(var(--i)*170ms)}
+#s-es .is-bento .e6-stack.in .e6-card{--in:1}
+#s-es .is-bento .e6-card::after{display:none}
+#s-es .is-bento .e6-card:nth-child(1){grid-row:1/3}
+#s-es .is-bento .e6-card:hover{transition-delay:0s;transform:translate3d(0,-6px,0);
+  box-shadow:inset 1px 1px 0 rgba(255,240,230,.2),inset -1px -1px 0 rgba(10,4,8,.35),0 -10px 40px rgba(16,8,13,.35),0 54px 90px -34px rgba(10,5,8,.9)}
+#s-es .is-bento .e6-card:nth-child(1) .e6-art{left:0;right:0;top:0;width:auto;height:66%}
+#s-es .is-bento .e6-card:nth-child(1) .e6-copy{left:40px;right:40px;top:auto;bottom:38px;width:auto;transform:none}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-art{left:0;right:auto;top:0;width:46%;height:100%}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-copy{left:48%;right:32px;top:50%;bottom:auto;width:auto;transform:translateY(-50%)}
+#s-es .is-bento .e6-card:nth-child(n+2) h2{font-size:clamp(28px,2.4vw,36px);margin-bottom:12px}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-copy p:last-child{font-size:clamp(15px,1.1vw,17px)}
+#s-es .is-bento .e6-copy p:last-child{color:rgba(245,241,235,.84)}
+#s-es .is-bento .e6-card:nth-child(1) .e6-glow{left:50%;top:36%;width:90%;height:80%}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-glow{left:24%;top:50%;width:60%;height:120%}
+#s-es .is-bento .e6-card:nth-child(2) .st{transition-delay:calc(var(--d,0ms) + 220ms)}
+#s-es .is-bento .e6-card:nth-child(3) .st{transition-delay:calc(var(--d,0ms) + 440ms)}
+}
+@media(prefers-reduced-motion:reduce){#s-es .is-bento .e6-card{--in:1;transition:none}}

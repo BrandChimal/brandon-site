@@ -90,30 +90,13 @@ rep("gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.12,ease:'
     "gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.2,ease:'power2.out',scrollTrigger:IN(closePanel,'left 52%','left 8%')});")
 rep('<a class="cta" href="#conversar">Hablar directo →</a>', '<a class="cta" href="#conversar"><span>Hablar directo</span></a>')
 
-# ---------- tercera ronda (21-dic): hero con estructura nueva ----------
-import re
-i0 = s.index('<div class="name-back">'); i1 = s.index('<div class="progress-mark"')
-if s.count('<div class="name-back">') != 1 or s.count('<div class="progress-mark"') != 1 or not i0 < i1:
-    sys.exit('ERROR: no encuentro el bloque del hero')
-old = s[i0:i1]
-img = re.search(r'<img[^>]+>', old).group(0)
-act = re.search(r'<a href="#mi-esencia" class="hero-action">.*?</a>', old, re.S).group(0)
-chips = ['Branding', 'Marketing', 'Producto digital', 'Automatización', 'Medición']
-s = s[:i0] + (
-    '<div class="hero-stage"><span class="hero-blob" aria-hidden="true"></span><span class="hero-glow" aria-hidden="true"></span>'
-    '<div class="hero-card"><div class="hero-card-in">' + img + '</div></div>\n'
-    '      <ul class="hero-chips" aria-label="Áreas en las que trabajo">'
-    + ''.join(f'<li class="hero-chip c{i+1}"><span class="hi" style="--i:{i}"><i aria-hidden="true"></i>{c}</span></li>' for i, c in enumerate(chips))
-    + '</ul></div>\n'
-    '    <div class="hero-col">\n'
-    '      <p class="hero-eyebrow"><span class="hi" style="--i:0">Sobre mí</span></p>\n'
-    '      <h1 class="hero-name" aria-label="Brandon Chimal"><span class="w w1" aria-hidden="true"><span class="hi" style="--w:0">Brandon</span></span>'
-    '<span class="w w2" aria-hidden="true"><span class="hi" style="--w:1">Chimal.</span></span></h1>\n'
-    '      <p class="hero-lead"><span class="hi" style="--i:3">Conecto marketing, diseño y tecnología para que lo digital se sienta personal.</span></p>\n'
-    '      <div class="hero-go"><span class="hi" style="--i:4">' + act + '</span></div>\n'
-    '    </div>\n    ') + s[i1:]
+# ---------- hero: Mi esencia sube encima de la escena fija ----------
 rep('<div id="s-es" class="only-d">',
     '<div class="bc-seam hero-seam only-d" aria-hidden="true" data-r=".9" style="--c:#302229;--a:#6B2D3C"><i></i><b></b></div>\n<div id="s-es" class="only-d">')
+
+# ---------- Mi esencia en mosaico: las tres tarjetas se ven juntas, ninguna tapa a otra ----------
+rep("const nx=cards[i+1];let k=0;if(nx){", "const nx=cards[i+1];let k=0;if(nx&&!root.classList.contains('is-bento')){")
+rep('<section class="e6" id="mi-esencia" aria-label="Mi esencia">', '<section class="e6 is-bento" id="mi-esencia" aria-label="Mi esencia">')
 
 # ---------- script de pulido al final ----------
 rep('</body>', '<script id="pulido-20261221-js">\n' + js + '</script>\n</body>')
