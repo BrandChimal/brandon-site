@@ -49,8 +49,13 @@ if(hs&&ht){let hq=false,last='';
 /* --- Mi esencia: las losetas entran por pasos cuando el mosaico asoma --- */
 const stack=document.querySelector('#s-es .is-bento .e6-stack');
 if(stack){const FIG=['<div class="f-core"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><b></b><u></u></div>',
-  '<div class="f-link"><i></i><svg viewBox="0 0 240 240"><path pathLength="1" d="M120.0 34.0 L163.0 194.5 L45.5 77.0 L206.0 120.0 L45.5 163.0 L163.0 45.5 L120.0 206.0 L77.0 45.5 L194.5 163.0 L34.0 120.0 L194.5 77.0 L77.0 194.5 Z"/><circle style="--j:0" cx="120.0" cy="34.0" r="3.2"/><circle style="--j:1" cx="163.0" cy="45.5" r="3.2"/><circle style="--j:2" cx="194.5" cy="77.0" r="3.2"/><circle style="--j:3" cx="206.0" cy="120.0" r="3.2"/><circle style="--j:4" cx="194.5" cy="163.0" r="3.2"/><circle style="--j:5" cx="163.0" cy="194.5" r="3.2"/><circle style="--j:6" cx="120.0" cy="206.0" r="3.2"/><circle style="--j:7" cx="77.0" cy="194.5" r="3.2"/><circle style="--j:8" cx="45.5" cy="163.0" r="3.2"/><circle style="--j:9" cx="34.0" cy="120.0" r="3.2"/><circle style="--j:10" cx="45.5" cy="77.0" r="3.2"/><circle style="--j:11" cx="77.0" cy="45.5" r="3.2"/></svg><b></b></div>',
-  '<div class="f-swap"><i style="--j:0"></i><i style="--j:1"></i><b></b><b></b></div>'];
+  '<svg class="f-link" viewBox="20 26 200 138"><defs><linearGradient id="flA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#E4D9C8"/></linearGradient><linearGradient id="flB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E4055"/><stop offset="1" stop-color="#4A1F2A"/></linearGradient>'+
+  '<filter id="flSa" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="-3" dy="-3" stdDeviation="3" flood-color="#fff" flood-opacity=".95"/><feDropShadow dx="6" dy="8" stdDeviation="6" flood-color="#6e5646" flood-opacity=".38"/></filter>'+
+  '<filter id="flSb" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="6" dy="8" stdDeviation="6" flood-color="#3a1420" flood-opacity=".42"/></filter>'+
+  '<clipPath id="flC"><rect x="100" y="20" width="64" height="75"/></clipPath></defs>'+
+  '<circle class="ra" cx="90" cy="95" r="50"/><circle class="rb" cx="150" cy="95" r="50"/><g clip-path="url(#flC)"><circle class="ra" cx="90" cy="95" r="50"/></g></svg>',
+  '<div class="f-swap"><i></i><b></b><em></em></div>'
+];
   stack.querySelectorAll('.e6-card').forEach((c,i)=>{const a=c.querySelector('.e6-art');if(a&&FIG[i]){const f=document.createElement('div');f.className='e6-fig';f.setAttribute('aria-hidden','true');f.innerHTML=FIG[i];a.appendChild(f)}});
   if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
   else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){stack.classList.add('in');o.disconnect()}}),{threshold:.18}).observe(stack)}
