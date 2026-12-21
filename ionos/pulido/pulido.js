@@ -50,11 +50,7 @@ if(hs&&ht){let hq=false,last='';
 const stack=document.querySelector('#s-es .is-bento .e6-stack');
 if(stack){const FIG=['<div class="f-core"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><b></b><u></u></div>',
   '<div class="f-link"><i></i><svg viewBox="0 0 240 240"><path pathLength="1" d="M120.0 34.0 L163.0 194.5 L45.5 77.0 L206.0 120.0 L45.5 163.0 L163.0 45.5 L120.0 206.0 L77.0 45.5 L194.5 163.0 L34.0 120.0 L194.5 77.0 L77.0 194.5 Z"/><circle style="--j:0" cx="120.0" cy="34.0" r="3.2"/><circle style="--j:1" cx="163.0" cy="45.5" r="3.2"/><circle style="--j:2" cx="194.5" cy="77.0" r="3.2"/><circle style="--j:3" cx="206.0" cy="120.0" r="3.2"/><circle style="--j:4" cx="194.5" cy="163.0" r="3.2"/><circle style="--j:5" cx="163.0" cy="194.5" r="3.2"/><circle style="--j:6" cx="120.0" cy="206.0" r="3.2"/><circle style="--j:7" cx="77.0" cy="194.5" r="3.2"/><circle style="--j:8" cx="45.5" cy="163.0" r="3.2"/><circle style="--j:9" cx="34.0" cy="120.0" r="3.2"/><circle style="--j:10" cx="45.5" cy="77.0" r="3.2"/><circle style="--j:11" cx="77.0" cy="45.5" r="3.2"/></svg><b></b></div>',
-  '<svg class="f-swap" viewBox="0 0 240 190"><defs><radialGradient id="fsG"><stop offset="0" stop-color="#FFF3C2" stop-opacity=".75"/><stop offset="1" stop-color="#FFF3C2" stop-opacity="0"/></radialGradient></defs>'+
-  '<circle class="rg" pathLength="1" style="--j:0" cx="62" cy="95" r="38"/><circle class="rg" pathLength="1" style="--j:1" cx="178" cy="95" r="38"/>'+
-  '<path pathLength="1" style="--j:2" d="M62 57 C122 57 118 133 178 133"/><path pathLength="1" style="--j:3" d="M62 133 C122 133 118 57 178 57"/>'+
-  '<circle class="gl" cx="120" cy="95" r="22" fill="url(#fsG)"/><circle class="gl" cx="120" cy="95" r="3.6" fill="#FFF7D6"/>'+
-  '<circle class="dt a" cx="62" cy="95" r="7"/><circle class="dt h" cx="178" cy="95" r="7"/></svg>'];
+  '<div class="f-swap"><i style="--j:0"></i><i style="--j:1"></i><b></b><b></b></div>'];
   stack.querySelectorAll('.e6-card').forEach((c,i)=>{const a=c.querySelector('.e6-art');if(a&&FIG[i]){const f=document.createElement('div');f.className='e6-fig';f.setAttribute('aria-hidden','true');f.innerHTML=FIG[i];a.appendChild(f)}});
   if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
   else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){stack.classList.add('in');o.disconnect()}}),{threshold:.18}).observe(stack)}
