@@ -48,7 +48,13 @@ if(hs&&ht){let hq=false,last='';
 
 /* --- Mi esencia: las losetas entran por pasos cuando el mosaico asoma --- */
 const stack=document.querySelector('#s-es .is-bento .e6-stack');
-if(stack){if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
+if(stack){const FIG=['<div class="f-core"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><b></b><u></u></div>',
+  '<svg class="f-net" viewBox="0 0 240 220"><defs><radialGradient id="fnV" cx=".34" cy=".28"><stop offset="0" stop-color="#B66A80"/><stop offset=".55" stop-color="#6B2D3C"/><stop offset="1" stop-color="#3C1621"/></radialGradient><radialGradient id="fnC" cx=".34" cy=".28"><stop offset="0" stop-color="#6a5f59"/><stop offset=".6" stop-color="#2D2926"/><stop offset="1" stop-color="#171412"/></radialGradient><radialGradient id="fnD" cx=".34" cy=".28"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".5" stop-color="#F3E3A6"/><stop offset="1" stop-color="#C9AF6E"/></radialGradient></defs>'+
+  '<path pathLength="1" style="--j:0" d="M120 112 L52 52"/><path pathLength="1" style="--j:1" d="M120 112 L196 60"/><path pathLength="1" style="--j:2" d="M120 112 L186 178"/><path pathLength="1" style="--j:3" d="M120 112 L50 172"/><path pathLength="1" style="--j:4" d="M52 52 Q124 14 196 60"/><path pathLength="1" style="--j:5" d="M50 172 Q116 214 186 178"/>'+
+  '<circle style="--j:0" cx="120" cy="112" r="36" fill="url(#fnV)"/><circle style="--j:1" cx="52" cy="52" r="19" fill="url(#fnD)"/><circle style="--j:2" cx="196" cy="60" r="14" fill="url(#fnC)"/><circle style="--j:3" cx="186" cy="178" r="23" fill="url(#fnD)"/><circle style="--j:4" cx="50" cy="172" r="15" fill="url(#fnC)"/></svg>',
+  '<div class="f-swap"><i></i><i></i></div>'];
+  stack.querySelectorAll('.e6-card').forEach((c,i)=>{const a=c.querySelector('.e6-art');if(a&&FIG[i]){const f=document.createElement('div');f.className='e6-fig';f.setAttribute('aria-hidden','true');f.innerHTML=FIG[i];a.appendChild(f)}});
+  if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
   else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){stack.classList.add('in');o.disconnect()}}),{threshold:.18}).observe(stack)}
 
 /* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */

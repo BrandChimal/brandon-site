@@ -1445,6 +1445,60 @@ html{scroll-padding-top:100px}
 #s-es .is-bento .e6-card:nth-child(3) .st{transition-delay:calc(var(--d,0ms) + 440ms)}
 }
 @media(prefers-reduced-motion:reduce){#s-es .is-bento .e6-card{--in:1;transition:none}}
+
+/* ===== Mi esencia, sexta ronda (21-dic): figuras sólidas con relieve en lugar de los dibujos de partículas, y cada loseta con su
+   propia superficie. Referencias de «01 UI glass y estilo suave»: «Vision Pro» (losetas de color distinto en un mismo mosaico),
+   «3D Clay» y el tablero neumórfico durazno (objetos con volumen y sombra suave), disco concéntrico azul (anillos en relieve),
+   «Transparent Glass Effect» (vidrio sobre objeto). [ADAPTADO: vision-frontend] misma paleta: carbón, vino, dorado, crema. ===== */
+@media (min-width:768px){
+#s-es .is-bento .e6-art canvas{display:none}
+#s-es .is-bento .e6-fig{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#s-es .is-bento .e6-card:nth-child(1) .e6-art{height:64%}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-art{width:44%}
+/* superficies */
+#s-es .is-bento .e6-card:nth-child(2){background:linear-gradient(145deg,#FBF8F2,#EBE2D4);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(120,96,80,.18),0 44px 80px -36px rgba(10,5,8,.85)}
+#s-es .is-bento .e6-card:nth-child(2) h2{color:#6B2D3C}
+#s-es .is-bento .e6-card:nth-child(2) .e6-num,#s-es .is-bento .e6-card:nth-child(2) .e6-num b{color:#6B2D3C}
+#s-es .is-bento .e6-card:nth-child(2) .e6-copy p:last-child{color:rgba(45,41,38,.86)}
+#s-es .is-bento .e6-card:nth-child(3){background:linear-gradient(135deg,#7E3749,#6B2D3C 45%,#4A1F2A);box-shadow:inset 1px 1px 0 rgba(255,225,220,.22),inset -1px -1px 0 rgba(20,4,10,.4),0 44px 80px -36px rgba(10,5,8,.85)}
+#s-es .is-bento .e6-card:nth-child(3) .e6-copy p:last-child{color:rgba(255,247,232,.9)}
+#s-es .is-bento .e6-card:nth-child(n+2) .e6-glow{display:none}
+#s-es .is-bento .e6-card:nth-child(2):hover{box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(120,96,80,.18),0 60px 90px -34px rgba(10,5,8,.95)}
+#s-es .is-bento .e6-card:nth-child(3):hover{box-shadow:inset 1px 1px 0 rgba(255,225,220,.22),inset -1px -1px 0 rgba(20,4,10,.4),0 60px 90px -34px rgba(10,5,8,.95)}
+
+/* 1 · Mi esencia: un núcleo dorado dentro de anillos en relieve, y una esfera vino que lo ronda (la curiosidad) */
+#s-es .f-core{position:relative;width:min(300px,42svh);aspect-ratio:1;margin-top:3svh}
+#s-es .f-core i{position:absolute;inset:calc(var(--n)*12.5%);border-radius:50%;background:linear-gradient(145deg,#553b47,#2a1c23);
+  box-shadow:-8px -8px 20px rgba(255,236,226,.07),12px 18px 32px rgba(8,3,6,.66),inset 1px 1px 0 rgba(255,240,230,.14);
+  transform:scale(calc(.55 + var(--in,0)*.45));opacity:var(--in,0);transition:transform 1.1s var(--ease),opacity .9s var(--ease);transition-delay:calc((3 - var(--n))*170ms + 250ms)}
+#s-es .f-core i:nth-child(2){background:linear-gradient(145deg,#261920,#4a333e);box-shadow:inset 10px 12px 22px rgba(8,3,6,.62),inset -6px -6px 14px rgba(255,236,226,.07)}
+#s-es .f-core b{position:absolute;inset:37.5%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FFFDF0,#FFF3C2 42%,#CDB67C 100%);
+  box-shadow:0 0 46px rgba(255,243,194,.42),6px 10px 18px rgba(8,3,6,.55),inset -3px -4px 8px rgba(150,120,60,.35);
+  transform:scale(calc(.3 + var(--in,0)*.7));opacity:var(--in,0);transition:transform 1.1s var(--ease) .2s,opacity .9s var(--ease) .2s,box-shadow .8s var(--ease)}
+#s-es .f-core u{position:absolute;inset:0;transform:rotate(calc(-150deg + var(--in,0)*108deg));transition:transform 1.5s var(--ease) .7s}
+#s-es .f-core u::before{content:"";position:absolute;left:50%;top:1%;width:11%;aspect-ratio:1;margin-left:-5.5%;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#B66A80,#6B2D3C 55%,#3C1621);box-shadow:5px 8px 14px rgba(8,3,6,.6);opacity:var(--in,0);transition:opacity .8s var(--ease) .9s}
+#s-es .e6-card:hover .f-core u{transform:rotate(138deg);transition-delay:0s}
+#s-es .e6-card:hover .f-core b{box-shadow:0 0 70px rgba(255,243,194,.62),6px 10px 18px rgba(8,3,6,.55),inset -3px -4px 8px rgba(150,120,60,.35)}
+
+/* 2 · Conexión: ideas (esferas) que se enlazan; los trazos se dibujan uno tras otro */
+#s-es .f-net{width:min(88%,250px);height:auto;overflow:visible;filter:drop-shadow(7px 12px 10px rgba(74,50,40,.26))}
+#s-es .f-net path{fill:none;stroke:#6B2D3C;stroke-width:2.2;stroke-linecap:round;opacity:.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--in,0));transition:stroke-dashoffset 1.1s var(--ease);transition-delay:calc(var(--j)*150ms + 700ms)}
+#s-es .f-net circle{transform-box:fill-box;transform-origin:center;transform:scale(var(--in,0));transition:transform .9s var(--ease);transition-delay:calc(var(--j)*150ms + 420ms)}
+#s-es .e6-card:hover .f-net circle{transform:scale(1.1);transition-delay:calc(var(--j)*70ms)}
+#s-es .e6-card:hover .f-net path{opacity:.85;transition:opacity .7s var(--ease)}
+
+/* 3 · Intercambio: dos discos, uno sólido dorado y uno de vidrio, que se encuentran; en el cruce uno se ve a través del otro */
+#s-es .f-swap{position:relative;width:min(86%,250px);aspect-ratio:1.42}
+#s-es .f-swap i{position:absolute;top:50%;width:60%;aspect-ratio:1;margin-top:-30%;border-radius:50%;opacity:var(--in,0);transition:transform 1.2s var(--ease) .75s,opacity .9s var(--ease) .75s}
+#s-es .f-swap i:nth-child(1){left:0;background:radial-gradient(circle at 32% 26%,#FFFDF0,#FFF3C2 45%,#D2BB82);box-shadow:10px 18px 30px rgba(24,6,12,.5),inset -4px -6px 12px rgba(150,120,60,.3);transform:translateX(calc((1 - var(--in,0))*-34%))}
+#s-es .f-swap i:nth-child(2){right:0;background:linear-gradient(145deg,rgba(255,236,230,.3),rgba(48,24,32,.34));-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);
+  box-shadow:10px 18px 30px rgba(24,6,12,.45),inset 1.5px 1.5px 0 rgba(255,240,235,.55),inset -1px -1px 0 rgba(20,4,10,.3);transform:translateX(calc((1 - var(--in,0))*34%))}
+#s-es .e6-card:hover .f-swap i{transition-delay:0s}
+#s-es .e6-card:hover .f-swap i:nth-child(1){transform:translateX(12%)}
+#s-es .e6-card:hover .f-swap i:nth-child(2){transform:translateX(-12%)}
+}
+@media(prefers-reduced-motion:reduce){#s-es .is-bento .e6-fig *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -3882,7 +3936,13 @@ if(hs&&ht){let hq=false,last='';
 
 /* --- Mi esencia: las losetas entran por pasos cuando el mosaico asoma --- */
 const stack=document.querySelector('#s-es .is-bento .e6-stack');
-if(stack){if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
+if(stack){const FIG=['<div class="f-core"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><b></b><u></u></div>',
+  '<svg class="f-net" viewBox="0 0 240 220"><defs><radialGradient id="fnV" cx=".34" cy=".28"><stop offset="0" stop-color="#B66A80"/><stop offset=".55" stop-color="#6B2D3C"/><stop offset="1" stop-color="#3C1621"/></radialGradient><radialGradient id="fnC" cx=".34" cy=".28"><stop offset="0" stop-color="#6a5f59"/><stop offset=".6" stop-color="#2D2926"/><stop offset="1" stop-color="#171412"/></radialGradient><radialGradient id="fnD" cx=".34" cy=".28"><stop offset="0" stop-color="#FFFDF0"/><stop offset=".5" stop-color="#F3E3A6"/><stop offset="1" stop-color="#C9AF6E"/></radialGradient></defs>'+
+  '<path pathLength="1" style="--j:0" d="M120 112 L52 52"/><path pathLength="1" style="--j:1" d="M120 112 L196 60"/><path pathLength="1" style="--j:2" d="M120 112 L186 178"/><path pathLength="1" style="--j:3" d="M120 112 L50 172"/><path pathLength="1" style="--j:4" d="M52 52 Q124 14 196 60"/><path pathLength="1" style="--j:5" d="M50 172 Q116 214 186 178"/>'+
+  '<circle style="--j:0" cx="120" cy="112" r="36" fill="url(#fnV)"/><circle style="--j:1" cx="52" cy="52" r="19" fill="url(#fnD)"/><circle style="--j:2" cx="196" cy="60" r="14" fill="url(#fnC)"/><circle style="--j:3" cx="186" cy="178" r="23" fill="url(#fnD)"/><circle style="--j:4" cx="50" cy="172" r="15" fill="url(#fnC)"/></svg>',
+  '<div class="f-swap"><i></i><i></i></div>'];
+  stack.querySelectorAll('.e6-card').forEach((c,i)=>{const a=c.querySelector('.e6-art');if(a&&FIG[i]){const f=document.createElement('div');f.className='e6-fig';f.setAttribute('aria-hidden','true');f.innerHTML=FIG[i];a.appendChild(f)}});
+  if(rm.matches||!('IntersectionObserver' in window))stack.classList.add('in');
   else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){stack.classList.add('in');o.disconnect()}}),{threshold:.18}).observe(stack)}
 
 /* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */
