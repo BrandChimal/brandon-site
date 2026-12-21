@@ -32,29 +32,34 @@ document.querySelectorAll('#s-dif a[href="#conversar"]').forEach(a=>a.addEventLi
 
 /* ===== Segunda ronda (21-dic) ===== */
 
-/* --- hero: el texto de apoyo se retira por pasos, el retrato va al centro y el nombre queda debajo --- */
+/* --- hero: el texto se retira por pasos, el retrato va al centro y las fichas se ordenan en fila --- */
 const hs=document.querySelector('#s-hero .hero-scene'),ht=document.querySelector('#s-hero .hero-track');
 if(hs&&ht){
-  const name=hs.querySelector('.hero-name'),card=hs.querySelector('.hero-card');
-  const V=['--a','--f','--e1','--e2','--e3','--c'];let hq=false,last='';
-  const pic=card&&card.querySelector('img');
+  const stage=hs.querySelector('.hero-stage');let chips=[...hs.querySelectorAll('.hero-chip')];
+  const V=['--a','--f','--e1','--e2','--e3','--e4','--c'];let hq=false,last='';
+  const pic=hs.querySelector('.hero-card img');
   if(pic){const amb=document.createElement('div');amb.className='hero-amb';amb.setAttribute('aria-hidden','true');hs.prepend(amb);
     const paint=()=>{amb.style.backgroundImage='url("'+pic.currentSrc+'")';requestAnimationFrame(()=>amb.classList.add('on'))};
     pic.complete?paint():pic.addEventListener('load',paint,{once:true})}
   const off=()=>rm.matches||ht.classList.contains('still')||ht.offsetHeight<innerHeight*1.5;
-  const measure=()=>{if(!name||!card)return;
+  const measure=()=>{if(!stage)return;
     const keep=V.map(v=>hs.style.getPropertyValue(v));V.forEach(v=>hs.style.setProperty(v,'0'));
-    const s=hs.getBoundingClientRect(),n=name.getBoundingClientRect(),k=card.getBoundingClientRect(),vh=s.height;
-    const kx=s.left+s.width/2-(k.left+k.width/2),ky=s.top+vh*.45-(k.top+k.height/2);
-    hs.style.setProperty('--kx',kx.toFixed(1)+'px');hs.style.setProperty('--ky',ky.toFixed(1)+'px');
-    hs.style.setProperty('--nx',(s.left+s.width/2-(n.left+n.width/2)).toFixed(1)+'px');
-    hs.style.setProperty('--ny',(s.top+vh*.855-(n.top+n.height/2)).toFixed(1)+'px');
+    hs.style.setProperty('--mx','0');hs.style.setProperty('--my','0');
+    const s=hs.getBoundingClientRect(),k=stage.getBoundingClientRect(),vh=s.height,cx=s.left+s.width/2;
+    hs.style.setProperty('--kx',(cx-(k.left+k.width/2)).toFixed(1)+'px');hs.style.setProperty('--ky',(s.top+vh*.44-(k.top+k.height/2)).toFixed(1)+'px');
+    chips=chips.map(c=>[c,c.getBoundingClientRect().left]).sort((p,q)=>p[1]-q[1]).map(p=>p[0]);/* la fila conserva el orden de izquierda a derecha: nadie se cruza */
+    const rs=chips.map(c=>c.getBoundingClientRect()),gap=12,total=rs.reduce((t,r)=>t+r.width,0)+gap*(rs.length-1);
+    let x=cx-total/2;const y=s.top+vh*.875;
+    if(total<s.width-48)chips.forEach((c,i)=>{c.style.setProperty('--dx',(x-rs[i].left).toFixed(1)+'px');c.style.setProperty('--dy',(y-(rs[i].top+rs[i].height/2)).toFixed(1)+'px');x+=rs[i].width+gap});
+    else{/* ventana angosta: dos filas */
+      const rows=[rs.slice(0,3),rs.slice(3)];let n=0;rows.forEach((row,ri)=>{const w=row.reduce((t,r)=>t+r.width,0)+gap*(row.length-1);let xx=cx-w/2;
+        row.forEach(r=>{const c=chips[n++];c.style.setProperty('--dx',(xx-r.left).toFixed(1)+'px');c.style.setProperty('--dy',(s.top+vh*(.845+ri*.07)-(r.top+r.height/2)).toFixed(1)+'px');xx+=r.width+gap})})}
     V.forEach((v,i)=>hs.style.setProperty(v,keep[i]||'0'));last='';hero()};
   const hero=()=>{hq=false;const r=ht.getBoundingClientRect();if(r.bottom<-40)return;
     const u=off()?0:clamp(-r.top/innerHeight,0,3);
-    const vals=[ease(clamp((u-.26)/.44)),ease(clamp((u-.15)/.3)),clamp(u/.11),clamp((u-.035)/.11),clamp((u-.07)/.11),clamp((u-.95)/1)];
+    const vals=[ease(clamp((u-.24)/.46)),ease(clamp((u-.14)/.34)),clamp(u/.1),clamp((u-.03)/.1),clamp((u-.06)/.1),clamp((u-.09)/.1),clamp((u-.95)/1)];
     const key=vals.map(v=>v.toFixed(4)).join();if(key===last)return;last=key;
-    V.forEach((v,i)=>hs.style.setProperty(v,vals[i].toFixed(4)));hs.classList.toggle('is-away',vals[4]>.5)};
+    V.forEach((v,i)=>hs.style.setProperty(v,vals[i].toFixed(4)));hs.classList.toggle('is-away',vals[5]>.5)};
   const askH=()=>{if(!hq){hq=true;requestAnimationFrame(hero)}};
   addEventListener('scroll',askH,{passive:true});addEventListener('resize',measure);
   new ResizeObserver(measure).observe(ht);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);measure()}

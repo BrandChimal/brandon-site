@@ -100,39 +100,68 @@
 .is-vertical #s-dif .place-text{width:84vw}
 .is-vertical #s-dif .place::after{display:none}
 
-/* ===== Tercera ronda (21-dic): hero con estructura nueva =====
-   Texto a la izquierda y retrato en tarjeta a la derecha. Al bajar, el texto de apoyo se retira por pasos,
-   el retrato va al centro y el nombre se coloca debajo; después Mi esencia sube como cortina con borde curvo.
-   Funciona con cualquier alto de ventana (antes se apagaba por debajo de 730 px). */
+/* ===== Hero (cuarta ronda, 21-dic), compuesto desde la carpeta Inspiración de Drive («04 Landings y homes») =====
+   Referencias: portada «Robert Long» y «Carlos Mendoza» (nombre junto al retrato sobre fondo oscuro), «Fitup» (persona con
+   fichas de vidrio flotando), centro de consultoría (titular a la izquierda, persona a la derecha), olas de «IV ASAP» y «Lymcoin».
+   Retrato grande dentro de una forma líquida con una mancha vino detrás; cinco fichas de vidrio con las áreas de trabajo.
+   Al bajar: el texto se retira por pasos, el retrato va al centro, las fichas se ordenan en fila y Mi esencia sube como ola. */
 #s-hero #inicio.hero-track{height:295svh}
-#s-hero #inicio .hero-scene{position:sticky;top:0;height:100svh;min-height:0;--a:0;--f:0;--e1:0;--e2:0;--e3:0;--c:0}
+#s-hero #inicio .hero-scene{position:sticky;top:0;height:100svh;min-height:0;--a:0;--f:0;--e1:0;--e2:0;--e3:0;--e4:0;--c:0}
 #s-hero #inicio.hero-track.still{height:auto}
 #s-hero #inicio.still .hero-scene{position:relative;min-height:560px}
 #s-hero .scene-background{display:none}
 #s-hero .hero-amb{position:absolute;left:50%;top:50%;width:26vw;height:26svh;margin:-13svh 0 0 -13vw;z-index:-3;pointer-events:none;
-  background:center 30%/cover no-repeat;filter:blur(13px) saturate(.7) brightness(.66);transform:scale(4.6);opacity:0;transition:opacity 1.4s ease}
+  background:center 30%/cover no-repeat;filter:blur(13px) saturate(.7) brightness(.6);transform:scale(4.6);opacity:0;transition:opacity 1.4s ease}
 #s-hero .hero-amb.on{opacity:1}
 #s-hero .progress-mark{display:none}
-#s-hero .hero-col{position:absolute;left:7vw;top:50%;width:min(40vw,620px);transform:translateY(-46%);z-index:4;display:flex;flex-direction:column;align-items:flex-start}
-#s-hero .hero-eyebrow{margin:0 0 3.2svh;opacity:calc(1 - var(--e1));transform:translate3d(calc(var(--e1)*-48px),0,0)}
-#s-hero .hero-eyebrow .hi{padding:9px 14px;border-radius:999px;background:rgba(255,243,194,.08);font:500 10.5px/1 'Cocomat Pro','Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#E8DDB0}
-#s-hero .hero-name{margin:0;font:400 clamp(44px,4.3vw,64px)/1.04 'Outfit',sans-serif;letter-spacing:-.035em;color:#F3E7D7;white-space:nowrap;
-  transform:translate3d(calc(var(--a)*var(--nx,0px)),calc(var(--f)*var(--ny,0px) - var(--c)*9svh),0);will-change:transform}
-#s-hero .hero-name .w{display:inline-block}
-#s-hero .hero-lead{margin:3svh 0 0;max-width:34ch;font:400 clamp(16px,1.3vw,20px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.92);
-  opacity:calc(1 - var(--e2));transform:translate3d(calc(var(--e2)*-48px),0,0)}
-#s-hero .hero-go{margin-top:4.2svh;opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-48px),0,0)}
+
+#s-hero .hero-col{position:absolute;left:7vw;top:50%;width:min(38vw,600px);transform:translateY(-46%);z-index:5;display:flex;flex-direction:column;align-items:flex-start}
+#s-hero .hero-eyebrow{margin:0 0 3svh;opacity:calc(1 - var(--e1));transform:translate3d(calc(var(--e1)*-56px),0,0)}
+#s-hero .hero-eyebrow .hi{padding:9px 14px;border-radius:999px;background:rgba(255,243,194,.1);font:500 10.5px/1 'Cocomat Pro','Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#E8DDB0}
+#s-hero .hero-name{margin:0;font:400 clamp(46px,4.4vw,64px)/.98 'Outfit',sans-serif;letter-spacing:-.04em;color:#F3E7D7}
+#s-hero .hero-name .w{display:block;opacity:calc(1 - var(--e2));transform:translate3d(calc(var(--e2)*-70px),0,0)}
+#s-hero .hero-name .w2{color:#FFF3C2;opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-70px),0,0)}
+#s-hero .hero-lead{margin:3.2svh 0 0;max-width:32ch;font:400 clamp(16px,1.3vw,20px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.92);
+  opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-56px),0,0)}
+#s-hero .hero-go{margin-top:4.2svh;opacity:calc(1 - var(--e4));transform:translate3d(calc(var(--e4)*-56px),0,0)}
 #s-hero .hero-scene.is-away .hero-go{pointer-events:none}
 #s-hero .hero-action{animation:none}
 #s-hero .hi{display:inline-block;animation:bcHeroIn .95s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i,0)*.15s) both}
-#s-hero .hero-name .hi{animation-delay:calc(.38s + var(--w,0)*.09s)}
+#s-hero .hero-name .hi{animation-delay:calc(.38s + var(--w,0)*.1s)}
 @keyframes bcHeroIn{from{opacity:0;filter:blur(12px);transform:translate3d(0,22px,0)}to{opacity:1;filter:blur(0);transform:none}}
-#s-hero .hero-card{position:absolute;right:9vw;top:50%;width:min(58svh,36vw);aspect-ratio:4/5;margin-top:calc(min(58svh,36vw)*-.625 + 2svh);z-index:3;
+
+#s-hero .hero-stage{position:absolute;right:11vw;top:50%;width:min(58svh,36vw);aspect-ratio:4/5;margin-top:calc(min(58svh,36vw)*-.625 + 5svh);z-index:3}
+#s-hero .hero-blob{position:absolute;inset:-6% -13% -4% -15%;border-radius:58% 42% 47% 53%/44% 56% 44% 56%;
+  background:radial-gradient(90% 80% at 30% 22%,#8A3B4F,#6B2D3C 46%,#3F1A24 100%);box-shadow:0 60px 110px -50px rgba(14,6,10,.9);
+  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*14px),calc(var(--f)*var(--ky,0px) + var(--my)*10px - var(--c)*9svh),0) rotate(calc(-9deg + var(--a)*46deg)) scale(calc(1 - var(--f)*.2));
+  animation:bcBlobIn 1.5s cubic-bezier(.22,1,.36,1) .15s both;will-change:transform}
+#s-hero .hero-glow{position:absolute;right:-22%;top:-14%;width:62%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,243,194,.34),rgba(255,243,194,0));
+  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*26px),calc(var(--f)*var(--ky,0px) + var(--my)*18px - var(--c)*9svh),0)}
+@keyframes bcBlobIn{from{opacity:0;transform:rotate(-34deg) scale(.7)}to{opacity:1}}
+#s-hero .hero-card{position:absolute;inset:0;
   transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*-10px),calc(var(--f)*var(--ky,0px) + var(--my)*-8px - var(--c)*9svh),0) scale(calc(1 - var(--f)*.16));will-change:transform}
-#s-hero .hero-card-in{width:100%;height:100%;border-radius:36px;overflow:hidden;box-shadow:0 50px 90px -42px rgba(18,8,13,.9),0 18px 40px -24px rgba(18,8,13,.6);
-  animation:bcCardIn 1.3s cubic-bezier(.22,1,.36,1) .35s both}
-#s-hero .hero-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 28%;transform:scale(calc(1.14 - var(--a)*.1));will-change:transform}
+#s-hero .hero-card-in{width:100%;height:100%;overflow:hidden;border-radius:calc(46% + var(--f)*8%) calc(54% - var(--f)*8%) calc(42% + var(--f)*10%) calc(58% - var(--f)*10%)/calc(50% - var(--f)*6%) calc(44% + var(--f)*8%) calc(56% - var(--f)*8%) calc(50% + var(--f)*6%);
+  box-shadow:0 50px 90px -42px rgba(18,8,13,.9);animation:bcCardIn 1.3s cubic-bezier(.22,1,.36,1) .4s both}
+#s-hero .hero-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 26%;transform:scale(calc(1.14 - var(--a)*.1));will-change:transform}
 @keyframes bcCardIn{from{opacity:0;transform:translate3d(0,44px,0) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+
+#s-hero .hero-chips{position:absolute;inset:0;margin:0;padding:0;list-style:none;z-index:2}
+#s-hero .hero-chip{position:absolute;left:var(--x);top:var(--y);white-space:nowrap;
+  transform:translate3d(calc(var(--a)*var(--dx,0px) + var(--mx)*var(--d,18px)),calc(var(--a)*var(--dy,0px) + var(--my)*var(--d,18px) - var(--c)*9svh),0);will-change:transform}
+#s-hero .hero-chip .hi{display:inline-flex;align-items:center;gap:9px;padding:11px 17px 11px 14px;border-radius:999px;
+  font:500 13.5px/1 'Madani Arabic','Nunito Sans',sans-serif;color:#F5F1EB;background:rgba(58,36,44,.56);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 1px 1px 0 rgba(255,243,194,.26),inset -1px -1px 0 rgba(0,0,0,.28),0 16px 30px -14px rgba(10,4,7,.75);
+  animation:bcChipIn .9s cubic-bezier(.22,1,.36,1) calc(1.05s + var(--i,0)*.16s) both}
+#s-hero .hero-chip i{width:7px;height:7px;border-radius:50%;background:#FFF3C2;box-shadow:0 0 10px rgba(255,243,194,.7)}
+@keyframes bcChipIn{from{opacity:0;filter:blur(8px);transform:translate3d(0,18px,0) scale(.86)}to{opacity:1;filter:blur(0);transform:none}}
+#s-hero .c1{--x:-30%;--y:16%;--d:26px}
+#s-hero .c2{--x:90%;--y:15%;--d:-20px}
+#s-hero .c3{--x:-34%;--y:66%;--d:-28px}
+#s-hero .c4{--x:97%;--y:54%;--d:32px}
+#s-hero .c5{--x:58%;--y:97%;--d:-16px}
+@media (max-width:1100px){#s-hero .hero-stage{right:9vw;width:min(54svh,34vw);margin-top:calc(min(54svh,34vw)*-.625 + 5svh)}#s-hero .c1{--x:-20%}#s-hero .c3{--x:-24%}#s-hero .c4{--x:78%}#s-hero .c2{--x:70%}}
 /* Mi esencia sube encima del hero fijo; su primera tarjeta llega pegada a la cortina */
 .bc-seam.hero-seam{margin-top:-100svh}
 #s-hero:has(.hero-track.still)+.bc-seam.hero-seam{margin-top:0}
@@ -140,4 +169,4 @@
 #s-es .e6{padding-top:8svh}
 @media (max-height:519px){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:520px}.bc-seam.hero-seam{margin-top:0}}
 @media(prefers-reduced-motion:reduce){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:560px}
-  #s-hero .hi,#s-hero .hero-card-in{animation:none}#s-hero .hero-name,#s-hero .hero-card,#s-hero .hero-card img{transform:none!important}}
+  #s-hero .hi,#s-hero .hero-card-in,#s-hero .hero-blob{animation:none}#s-hero .hero-card,#s-hero .hero-card img,#s-hero .hero-blob,#s-hero .hero-chip,#s-hero .hero-glow{transform:none!important}}

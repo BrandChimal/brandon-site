@@ -98,12 +98,17 @@ if s.count('<div class="name-back">') != 1 or s.count('<div class="progress-mark
 old = s[i0:i1]
 img = re.search(r'<img[^>]+>', old).group(0)
 act = re.search(r'<a href="#mi-esencia" class="hero-action">.*?</a>', old, re.S).group(0)
+chips = ['Branding', 'Marketing', 'Producto digital', 'Automatización', 'Medición']
 s = s[:i0] + (
+    '<div class="hero-stage"><span class="hero-blob" aria-hidden="true"></span><span class="hero-glow" aria-hidden="true"></span>'
     '<div class="hero-card"><div class="hero-card-in">' + img + '</div></div>\n'
+    '      <ul class="hero-chips" aria-label="Áreas en las que trabajo">'
+    + ''.join(f'<li class="hero-chip c{i+1}"><span class="hi" style="--i:{i}"><i aria-hidden="true"></i>{c}</span></li>' for i, c in enumerate(chips))
+    + '</ul></div>\n'
     '    <div class="hero-col">\n'
     '      <p class="hero-eyebrow"><span class="hi" style="--i:0">Sobre mí</span></p>\n'
-    '      <h1 class="hero-name" aria-label="Brandon Chimal"><span class="w" aria-hidden="true"><span class="hi" style="--w:0">Brandon</span></span> '
-    '<span class="w" aria-hidden="true"><span class="hi" style="--w:1">Chimal.</span></span></h1>\n'
+    '      <h1 class="hero-name" aria-label="Brandon Chimal"><span class="w w1" aria-hidden="true"><span class="hi" style="--w:0">Brandon</span></span>'
+    '<span class="w w2" aria-hidden="true"><span class="hi" style="--w:1">Chimal.</span></span></h1>\n'
     '      <p class="hero-lead"><span class="hi" style="--i:3">Conecto marketing, diseño y tecnología para que lo digital se sienta personal.</span></p>\n'
     '      <div class="hero-go"><span class="hi" style="--i:4">' + act + '</span></div>\n'
     '    </div>\n    ') + s[i1:]
