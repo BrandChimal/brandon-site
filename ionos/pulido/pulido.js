@@ -9,7 +9,7 @@ let queued=false;
 function paint(){queued=false;const vh=innerHeight;
   for(const el of seams){const top=el.getBoundingClientRect().top;
     if(top>vh*1.3||top<-vh*.3)continue;
-    const p=clamp((vh-top)/(vh*.85));
+    const p=clamp((vh-top)/(vh*.6));
     el.style.setProperty('--k',(1-ease(p)).toFixed(4));
     el.style.setProperty('--k2',(1-ease(clamp(p*.82))).toFixed(4))}}
 if(seams.length&&!rm.matches){const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
@@ -29,4 +29,55 @@ window.scrollTo=function(a,b){
 document.querySelectorAll('#s-dif a[href="#conversar"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   scrollTo({top:document.documentElement.scrollHeight,behavior:rm.matches?'auto':'smooth'})}));
+
+/* ===== Segunda ronda (21-dic) ===== */
+
+/* --- hero: progreso propio en dos fases (el nombre se abre; después sube la ola) --- */
+const hs=document.querySelector('#s-hero .hero-scene'),ht=document.querySelector('#s-hero .hero-track');
+if(hs&&ht&&!rm.matches){
+  const liq=document.createElement('div');liq.className='hero-liq';liq.setAttribute('aria-hidden','true');liq.innerHTML='<i></i><i></i>';hs.appendChild(liq);
+  let hq=false,last='';
+  const hero=()=>{hq=false;const r=ht.getBoundingClientRect();if(r.bottom<-40)return;
+    const range=r.height-innerHeight,p=range>80?clamp(-r.top/range):0;
+    const q=ease(clamp(p/.6)),w=clamp((p-.48)/.52),r1=ease(clamp(w/.78)),r2=ease(clamp((w-.22)/.78));
+    const key=q.toFixed(4)+r1.toFixed(4)+r2.toFixed(4);if(key===last)return;last=key;
+    hs.style.setProperty('--q',q.toFixed(4));hs.style.setProperty('--r1',r1.toFixed(4));hs.style.setProperty('--r2',r2.toFixed(4))};
+  const askH=()=>{if(!hq){hq=true;requestAnimationFrame(hero)}};
+  addEventListener('scroll',askH,{passive:true});addEventListener('resize',askH);
+  ht.addEventListener('transitionend',askH);new ResizeObserver(askH).observe(ht);hero()}
+
+/* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */
+const links=document.querySelector('#s-nav .nv .links');
+if(links){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='absolute';
+  svg.innerHTML='<defs><filter id="bc-goo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -11"/></filter></defs>';
+  document.body.appendChild(svg);
+  const as=[...links.querySelectorAll('a')],home=links.querySelector('.cur')||as[0];
+  const goo=document.createElement('span');goo.className='nv-goo';goo.setAttribute('aria-hidden','true');goo.innerHTML='<i></i><i></i>';links.prepend(goo);
+  let at=home;
+  const to=a=>{at=a;const x=a.offsetLeft-15,w=a.offsetWidth+30;
+    for(const el of goo.children){el.style.transform='translate3d('+x+'px,0,0)';el.style.width=w+'px'}
+    as.forEach(l=>l.classList.toggle('hot',l===a))};
+  as.forEach(a=>{a.addEventListener('pointerenter',()=>to(a));a.addEventListener('focus',()=>to(a));a.addEventListener('blur',()=>to(home))});
+  links.addEventListener('pointerleave',()=>to(home));
+  addEventListener('resize',()=>to(at));
+  for(const el of goo.children)el.style.transition='none';
+  to(home);requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const el of goo.children)el.style.transition=''}));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>to(at))}
+
+/* --- botones con relleno líquido --- */
+document.querySelectorAll('#s-nav .nv .cta,#s-nav .hbg,#s-lg .lg6-back,#s-dif .place-text .cta').forEach(b=>{
+  if(b.querySelector(':scope>.bc-fill'))return;
+  const f=document.createElement('span');f.className='bc-fill';f.setAttribute('aria-hidden','true');b.classList.add('bc-lb');b.prepend(f)});
+
+/* --- modal de Lógica y creatividad: entrada por pasos (título, volver y cada tarjeta por dentro) --- */
+const panel=document.querySelector('#s-lg .lg6-panel');
+if(panel){
+  const sg=(el,d)=>{if(!el)return;el.classList.add('sg');el.style.setProperty('--sd',d.toFixed(2)+'s')};
+  const title=panel.querySelector('.lg6-head>span');
+  if(title){const words=title.textContent.trim().split(/\s+/);title.setAttribute('aria-label',title.textContent.trim());title.textContent='';
+    words.forEach((w,i)=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=w;sg(s,.5+i*.09);title.appendChild(s);if(i<words.length-1)title.appendChild(document.createTextNode(' '))})}
+  sg(panel.querySelector('.lg6-back'),.86);
+  panel.querySelectorAll('.k').forEach((k,i)=>{const t=1.08+i*.3;k.style.setProperty('--sd',t.toFixed(2)+'s');
+    sg(k.querySelector('.k-art'),t+.1);sg(k.querySelector('.k-num'),t+.24);sg(k.querySelector('h3'),t+.38);sg(k.querySelector('p'),t+.52)})}
 })();

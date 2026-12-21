@@ -1284,8 +1284,8 @@ html{scroll-padding-top:100px}
 .bc-seam{position:relative;height:0;z-index:6;pointer-events:none}
 .bc-seam i,.bc-seam b{position:absolute;left:0;right:0;bottom:-1px;transform-origin:50% 100%;
   border-radius:50% 50% 0 0/100% 100% 0 0;will-change:transform}
-.bc-seam i{height:22vh;background:var(--a);transform:scaleY(var(--k2,1))}
-.bc-seam b{height:14vh;background:var(--c);transform:scaleY(var(--k,1))}
+.bc-seam i{height:15vh;background:var(--a);transform:scaleY(var(--k2,1))}
+.bc-seam b{height:9vh;background:var(--c);transform:scaleY(var(--k,1))}
 @media(prefers-reduced-motion:reduce){.bc-seam{display:none}}
 
 /* Hero: línea que dice qué hago, sobre el botón */
@@ -1312,6 +1312,94 @@ html{scroll-padding-top:100px}
 
 /* Contacto: el rótulo quedaba debajo del menú */
 #s-cl .ui{padding-top:calc(var(--nav) + clamp(22px,4.5vh,52px))}
+
+/* ===== Segunda ronda (21-dic): hero, menú, modal y cierre ===== */
+
+/* Las uniones no deben tapar el final de la sección anterior */
+#s-lg .lg6{padding-bottom:calc(clamp(90px,14svh,160px) + 13vh)}
+#s-gm{padding-bottom:13vh}
+
+/* --- Hero: al bajar, el nombre sale hacia la izquierda en dos velocidades, el retrato se acerca y sube una ola --- */
+@media (min-width:900px) and (min-height:730px){#s-hero .hero-track{height:200svh}
+#s-es .e6{padding-top:0}}
+#s-hero .hero-scene{--q:0;--r1:0;--r2:0}
+#s-hero .name-back{transform:translate3d(calc(var(--q)*-56vw + var(--mx)*-14px),calc(var(--q)*-5vh + var(--my)*-8px),0);opacity:calc(1 - var(--q)*1.08)}
+#s-hero .name-front{transform:translate3d(calc(var(--q)*-92vw + var(--mx)*20px),calc(var(--q)*4vh + var(--my)*12px),0);opacity:calc(1 - var(--q)*1.08)}
+#s-hero .portrait-plane{transform:translate3d(calc(var(--mx)*8px),calc(var(--q)*-3vh + var(--my)*6px),0) scale(calc(1 + var(--q)*.2))}
+#s-hero .hero-bottom{transform:translate3d(0,calc(var(--q)*-80px),0);opacity:calc(1 - var(--q)*2.6)}
+#s-hero .progress-mark,#s-hero .motion-toggle{opacity:calc(1 - var(--r1)*3)}
+#s-hero .hero-liq{position:absolute;inset:0;z-index:11;pointer-events:none}
+#s-hero .hero-liq i{position:absolute;left:-8%;right:-8%;top:0;height:calc(100% + 26vh);border-radius:50% 50% 0 0/26vh 26vh 0 0;
+  background:#6B2D3C;transform:translate3d(0,calc((1 - var(--r1))*101svh - var(--r1)*26vh),0);will-change:transform}
+#s-hero .hero-liq i+i{background:#302229;transform:translate3d(0,calc((1 - var(--r2))*101svh - var(--r2)*26vh),0)}
+@media(prefers-reduced-motion:reduce){#s-hero .hero-liq{display:none}}
+
+/* Botón del hero: el relleno era crema sobre crema y no se veía */
+#s-hero .hero-action{transition:box-shadow .65s,transform .9s var(--ease),color .65s var(--ease)}
+#s-hero .hero-action .fill{background:linear-gradient(100deg,#6B2D3C,#7A3446)}
+#s-hero .hero-action:hover,#s-hero .hero-action:focus-visible{color:#FFF3C2}
+
+/* --- Menú: gota que fluye entre los enlaces en lugar de la línea --- */
+#s-nav .nv .links{position:relative}
+#s-nav .nv .links a{z-index:1}
+#s-nav .nv .links a::after{display:none}
+#s-nav .nv-goo{position:absolute;left:-40px;right:-40px;top:50%;height:64px;margin-top:-32px;pointer-events:none;filter:url(#bc-goo);opacity:.2;transition:opacity .65s}
+#s-nav .nv-goo i{position:absolute;left:40px;top:13px;height:38px;width:0;border-radius:999px;background:#FFF3C2;
+  transition:transform .7s cubic-bezier(.55,0,.2,1),width .7s cubic-bezier(.55,0,.2,1),background .65s;will-change:transform}
+#s-nav .nv-goo i+i{transition-duration:1.05s,1.05s,.65s}
+#s-nav .nv[data-tone=light] .nv-goo{opacity:.16}
+#s-nav .nv[data-tone=light] .nv-goo i{background:#6B2D3C}
+#s-nav .nv[data-tone=dark] .links a.cur:not(.hot){color:var(--crema)}
+#s-nav .nv[data-tone=light] .links a.cur:not(.hot){color:var(--carbon)}
+#s-nav .nv[data-tone=dark] .links a.hot{color:var(--dorado)}
+#s-nav .nv[data-tone=light] .links a.hot{color:var(--vino)}
+@media(prefers-reduced-motion:reduce){#s-nav .nv-goo{filter:none}#s-nav .nv-goo i{transition:none}}
+
+/* --- Botones: relleno líquido (sube con el borde curvo de las capas del menú y se aplana) --- */
+.bc-lb{position:relative;overflow:hidden;isolation:isolate}
+.bc-lb>.bc-fill{position:absolute;left:-14%;right:-14%;top:-2px;bottom:-2px;z-index:-1;pointer-events:none;background:var(--lf,#6B2D3C);
+  transform:translate3d(0,104%,0);border-radius:50% 50% 0 0/95% 95% 0 0;
+  transition:transform .75s cubic-bezier(.7,0,.3,1),border-radius .75s cubic-bezier(.7,0,.3,1)}
+.bc-lb:hover>.bc-fill,.bc-lb:focus-visible>.bc-fill,.bc-lb.is-on>.bc-fill{transform:none;border-radius:0}
+@media(prefers-reduced-motion:reduce){.bc-lb>.bc-fill{transition:none}}
+#s-nav .nv .cta{transition:transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .65s,color .65s,opacity .65s}
+#s-nav .nv .cta:hover,#s-nav .nv .cta:focus-visible,#s-nav .nv .cta.is-on{color:#FFF3C2}
+#s-nav .hbg{overflow:hidden;isolation:isolate;--lf:#FFF3C2}
+#s-nav .hbg>.bc-fill{z-index:0}
+#s-nav .hbg i{z-index:1}
+#s-nav .hbg:hover i b,#s-nav .hbg:focus-visible i b,#s-nav .hbg.is-on i b{background:#2D2926}
+#s-nav .nv[data-tone=light] .hbg{--lf:#6B2D3C}
+#s-nav .nv[data-tone=light] .hbg:hover i b{background:#FFF3C2}
+#s-lg .lg6-back{--lf:#FFF3C2;transition:color .65s,background .65s}
+#s-lg .lg6-back:hover,#s-lg .lg6-back:focus-visible{color:#2D2926}
+#s-dif .cta{--lf:#6B2D3C;transition:transform .65s cubic-bezier(.34,1.56,.64,1),box-shadow .65s,color .65s}
+#s-dif .cta:hover,#s-dif .cta:focus-visible{color:#FFF3C2}
+
+/* --- Modal de Lógica y creatividad: fondo con cuerpo y entrada por pasos --- */
+#s-lg .lg6-surface{background:radial-gradient(120% 100% at 24% 18%,#7B3547,#6B2D3C 40%,#4A1F2A 100%);box-shadow:0 50px 80px -40px rgba(60,20,32,.7)}
+#s-lg .k{background:linear-gradient(150deg,rgba(26,16,19,.34),rgba(26,16,19,.2));box-shadow:inset 1px 1px 0 rgba(255,243,194,.1),inset -1px -1px 0 rgba(0,0,0,.28),0 26px 44px -30px rgba(20,8,12,.8);
+  transition:opacity .7s var(--ease),filter .7s var(--ease),transform .8s var(--ease)}
+#s-lg .k p{color:#EBE0D2}
+#s-lg .k-num{color:rgba(255,243,194,.82)}
+#s-lg .is-open .k:nth-child(n){transition-delay:var(--sd,0s)}
+#s-lg .lg6-panel .sg{display:inline-block;opacity:0;transform:translate3d(0,16px,0);filter:blur(8px);
+  transition:opacity .7s var(--ease),transform .8s var(--ease),filter .7s var(--ease)}
+#s-lg .lg6-panel .k .sg{display:block}
+#s-lg .lg6-panel .lg6-back.sg{display:inline-flex}
+#s-lg .is-open .lg6-panel .sg{opacity:1;transform:none;filter:none;transition-delay:var(--sd,0s)}
+#s-lg .is-open .lg6-panel .lg6-back.sg{transition:opacity .7s var(--ease) var(--sd),transform .8s var(--ease) var(--sd),filter .7s var(--ease) var(--sd),color .65s,background .65s}
+@media(prefers-reduced-motion:reduce){#s-lg .lg6-panel .sg{opacity:1;transform:none;filter:none;transition:none}}
+
+/* --- Cierre de «Lo que me hace diferente»: sin arco; la frase y la invitación llevan el panel --- */
+#s-dif .arch{display:none}
+#s-dif .place{display:flex;align-items:center;justify-content:center}
+#s-dif .place::after{content:"";position:absolute;left:50%;top:50%;width:70vw;height:70vw;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,243,194,.11),rgba(255,243,194,0))}
+#s-dif .place-text{position:relative;left:auto;top:auto;translate:none;z-index:1;width:min(76vw,1100px);text-align:center;align-items:center}
+#s-dif .place-text h3{font-size:clamp(38px,calc(4.4vh + 2.1vw),64px);line-height:1.08}
+#s-dif .place-sub{margin:3.5vh 0 0;font:400 clamp(16px,1.25vw,19px)/1.6 'Madani Arabic','Nunito Sans',sans-serif;letter-spacing:0;text-transform:none;color:rgba(245,241,235,.82)}
+.is-vertical #s-dif .place-text{width:84vw}
+.is-vertical #s-dif .place::after{display:none}
 </style>
 </head>
 <body>
@@ -1321,7 +1409,7 @@ html{scroll-padding-top:100px}
     <nav class="links" aria-label="Sitio">
       <a href="https://brandonchimal.com/#metodo">Método</a><a href="https://brandonchimal.com/#resultados">Resultados</a><a href="https://brandonchimal.com/#servicios">Servicios</a><a class="cur" href="#inicio" aria-current="page">Sobre mí</a>
     </nav>
-    <a class="cta" href="#conversar">Hablar directo →</a>
+    <a class="cta" href="#conversar"><span>Hablar directo</span></a>
     <button class="hbg" aria-controls="desktop-menu" type="button" aria-label="Menú" aria-expanded="false"><i><b></b></i><i><b></b></i><i><b></b></i></button>
   </header>
   <div class="ov" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -3063,8 +3151,9 @@ function buildHelix(){
     const tr=traits[i];if(tr){tr.style.left=(x-fl)+'px';tr.style.setProperty('--y',(MID-fusePanel.offsetTop)+'px')}});
   const k=document.createElementNS('http://www.w3.org/2000/svg','circle');k.setAttribute('cx',CX);k.setAttribute('cy',MID);k.setAttribute('r',5);k.setAttribute('class','knot');k.id='hx-knot';g.appendChild(k);
   /* largo acumulado por x, para saber cuánto dibujar según la posición del recorrido */
-  ['hx-a','hx-b','hx-r'].forEach(id=>{const p=$('#'+id),L=p.getTotalLength()||1;p.style.strokeDasharray=L;p.dataset.len=L;
-    const xs=[],ls=[];for(let l=0;l<=L;l+=Math.max(4,L/1500)){const q=p.getPointAtLength(l);xs.push(q.x);ls.push(l)}p._xs=xs;p._ls=ls;p._cur=p._cur||0});
+  const acc=(f)=>{const xs=[],ls=[];let L=0,px=start,py=f(start);for(let x=start;x<=CX;x+=step){const y=f(x);L+=Math.hypot(x-px,y-py);xs.push(x);ls.push(L);px=x;py=y}return{xs,ls,L:L||1}};
+  const rungs=()=>{const xs=[],ls=[];let L=0;for(let x=start;x<=CX-20;x+=LAM/14){if(env(x)<.08)continue;xs.push(x);ls.push(L);L+=Math.abs(yB(x)-yA(x));xs.push(x);ls.push(L)}return{xs,ls,L:L||1}};
+  [['hx-a',acc(yA)],['hx-b',acc(yB)],['hx-r',rungs()]].forEach(([id,m])=>{const p=$('#'+id);p.style.strokeDasharray=m.L;p.dataset.len=m.L;p._xs=m.xs;p._ls=m.ls;p._cur=p._cur||0});
 }
 
 const mm=gsap.matchMedia();
@@ -3124,8 +3213,8 @@ mm.add({desk:'(min-width:821px) and (prefers-reduced-motion:no-preference)',othe
   gsap.fromTo(AL,{strokeDashoffset:()=>+AL.dataset.len},{strokeDashoffset:0,ease:'none',scrollTrigger:IN(closePanel,'left 75%','left 25%')});
   gsap.fromTo('#arch-body, #arch-glow',{opacity:0},{opacity:1,ease:'power1.in',scrollTrigger:IN(closePanel,'left 40%','left 10%')});
   gsap.fromTo('#arch-spill',{opacity:0,scale:.6,transformOrigin:'50% 0%'},{opacity:1,scale:1,ease:'power2.out',scrollTrigger:IN(closePanel,'left 35%','left 0%')});
-  gsap.from('.place-text h3 .line>span',{yPercent:110,stagger:.15,ease:'power3.out',scrollTrigger:IN(closePanel,'left 30%','left 2%')});
-  gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.12,ease:'power2.out',scrollTrigger:IN(closePanel,'left 15%','left 0%')});
+  gsap.from('.place-text h3 .line>span',{yPercent:110,stagger:.15,ease:'power3.out',scrollTrigger:IN(closePanel,'left 78%','left 34%')});
+  gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.2,ease:'power2.out',scrollTrigger:IN(closePanel,'left 52%','left 8%')});
   gsap.to('#hud',{opacity:.35,scrollTrigger:IN(closePanel,'left 30%','left 0%')});
 
   /* HUD */
@@ -3708,7 +3797,7 @@ let queued=false;
 function paint(){queued=false;const vh=innerHeight;
   for(const el of seams){const top=el.getBoundingClientRect().top;
     if(top>vh*1.3||top<-vh*.3)continue;
-    const p=clamp((vh-top)/(vh*.85));
+    const p=clamp((vh-top)/(vh*.6));
     el.style.setProperty('--k',(1-ease(p)).toFixed(4));
     el.style.setProperty('--k2',(1-ease(clamp(p*.82))).toFixed(4))}}
 if(seams.length&&!rm.matches){const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
@@ -3728,6 +3817,57 @@ window.scrollTo=function(a,b){
 document.querySelectorAll('#s-dif a[href="#conversar"]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
   scrollTo({top:document.documentElement.scrollHeight,behavior:rm.matches?'auto':'smooth'})}));
+
+/* ===== Segunda ronda (21-dic) ===== */
+
+/* --- hero: progreso propio en dos fases (el nombre se abre; después sube la ola) --- */
+const hs=document.querySelector('#s-hero .hero-scene'),ht=document.querySelector('#s-hero .hero-track');
+if(hs&&ht&&!rm.matches){
+  const liq=document.createElement('div');liq.className='hero-liq';liq.setAttribute('aria-hidden','true');liq.innerHTML='<i></i><i></i>';hs.appendChild(liq);
+  let hq=false,last='';
+  const hero=()=>{hq=false;const r=ht.getBoundingClientRect();if(r.bottom<-40)return;
+    const range=r.height-innerHeight,p=range>80?clamp(-r.top/range):0;
+    const q=ease(clamp(p/.6)),w=clamp((p-.48)/.52),r1=ease(clamp(w/.78)),r2=ease(clamp((w-.22)/.78));
+    const key=q.toFixed(4)+r1.toFixed(4)+r2.toFixed(4);if(key===last)return;last=key;
+    hs.style.setProperty('--q',q.toFixed(4));hs.style.setProperty('--r1',r1.toFixed(4));hs.style.setProperty('--r2',r2.toFixed(4))};
+  const askH=()=>{if(!hq){hq=true;requestAnimationFrame(hero)}};
+  addEventListener('scroll',askH,{passive:true});addEventListener('resize',askH);
+  ht.addEventListener('transitionend',askH);new ResizeObserver(askH).observe(ht);hero()}
+
+/* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */
+const links=document.querySelector('#s-nav .nv .links');
+if(links){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');svg.style.position='absolute';
+  svg.innerHTML='<defs><filter id="bc-goo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 26 -11"/></filter></defs>';
+  document.body.appendChild(svg);
+  const as=[...links.querySelectorAll('a')],home=links.querySelector('.cur')||as[0];
+  const goo=document.createElement('span');goo.className='nv-goo';goo.setAttribute('aria-hidden','true');goo.innerHTML='<i></i><i></i>';links.prepend(goo);
+  let at=home;
+  const to=a=>{at=a;const x=a.offsetLeft-15,w=a.offsetWidth+30;
+    for(const el of goo.children){el.style.transform='translate3d('+x+'px,0,0)';el.style.width=w+'px'}
+    as.forEach(l=>l.classList.toggle('hot',l===a))};
+  as.forEach(a=>{a.addEventListener('pointerenter',()=>to(a));a.addEventListener('focus',()=>to(a));a.addEventListener('blur',()=>to(home))});
+  links.addEventListener('pointerleave',()=>to(home));
+  addEventListener('resize',()=>to(at));
+  for(const el of goo.children)el.style.transition='none';
+  to(home);requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const el of goo.children)el.style.transition=''}));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>to(at))}
+
+/* --- botones con relleno líquido --- */
+document.querySelectorAll('#s-nav .nv .cta,#s-nav .hbg,#s-lg .lg6-back,#s-dif .place-text .cta').forEach(b=>{
+  if(b.querySelector(':scope>.bc-fill'))return;
+  const f=document.createElement('span');f.className='bc-fill';f.setAttribute('aria-hidden','true');b.classList.add('bc-lb');b.prepend(f)});
+
+/* --- modal de Lógica y creatividad: entrada por pasos (título, volver y cada tarjeta por dentro) --- */
+const panel=document.querySelector('#s-lg .lg6-panel');
+if(panel){
+  const sg=(el,d)=>{if(!el)return;el.classList.add('sg');el.style.setProperty('--sd',d.toFixed(2)+'s')};
+  const title=panel.querySelector('.lg6-head>span');
+  if(title){const words=title.textContent.trim().split(/\s+/);title.setAttribute('aria-label',title.textContent.trim());title.textContent='';
+    words.forEach((w,i)=>{const s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent=w;sg(s,.5+i*.09);title.appendChild(s);if(i<words.length-1)title.appendChild(document.createTextNode(' '))})}
+  sg(panel.querySelector('.lg6-back'),.86);
+  panel.querySelectorAll('.k').forEach((k,i)=>{const t=1.08+i*.3;k.style.setProperty('--sd',t.toFixed(2)+'s');
+    sg(k.querySelector('.k-art'),t+.1);sg(k.querySelector('.k-num'),t+.24);sg(k.querySelector('h3'),t+.38);sg(k.querySelector('p'),t+.52)})}
 })();
 </script>
 </body>

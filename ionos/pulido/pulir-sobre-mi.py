@@ -75,6 +75,21 @@ if 'CV 2026' in s:
 rep("if(h==='#conversar')return go('s-cl');",
     "if(h==='#conversar')return scrollTo({top:document.documentElement.scrollHeight,behavior:rm.matches?'auto':'smooth'});")
 
+# ---------- segunda ronda (21-dic): carga, hero, menú, modal y cierre ----------
+# Carga: la hélice medía su largo con 4 500 llamadas a getPointAtLength (casi 3 s de bloqueo).
+# Los trazos son polilíneas que el propio script genera, así que el largo acumulado se calcula con aritmética.
+rep("""  ['hx-a','hx-b','hx-r'].forEach(id=>{const p=$('#'+id),L=p.getTotalLength()||1;p.style.strokeDasharray=L;p.dataset.len=L;
+    const xs=[],ls=[];for(let l=0;l<=L;l+=Math.max(4,L/1500)){const q=p.getPointAtLength(l);xs.push(q.x);ls.push(l)}p._xs=xs;p._ls=ls;p._cur=p._cur||0});""",
+"""  const acc=(f)=>{const xs=[],ls=[];let L=0,px=start,py=f(start);for(let x=start;x<=CX;x+=step){const y=f(x);L+=Math.hypot(x-px,y-py);xs.push(x);ls.push(L);px=x;py=y}return{xs,ls,L:L||1}};
+  const rungs=()=>{const xs=[],ls=[];let L=0;for(let x=start;x<=CX-20;x+=LAM/14){if(env(x)<.08)continue;xs.push(x);ls.push(L);L+=Math.abs(yB(x)-yA(x));xs.push(x);ls.push(L)}return{xs,ls,L:L||1}};
+  [['hx-a',acc(yA)],['hx-b',acc(yB)],['hx-r',rungs()]].forEach(([id,m])=>{const p=$('#'+id);p.style.strokeDasharray=m.L;p.dataset.len=m.L;p._xs=m.xs;p._ls=m.ls;p._cur=p._cur||0});""")
+# Cierre sin arco: el texto entra antes, porque ya no espera a que se dibuje la figura
+rep("gsap.from('.place-text h3 .line>span',{yPercent:110,stagger:.15,ease:'power3.out',scrollTrigger:IN(closePanel,'left 30%','left 2%')});",
+    "gsap.from('.place-text h3 .line>span',{yPercent:110,stagger:.15,ease:'power3.out',scrollTrigger:IN(closePanel,'left 78%','left 34%')});")
+rep("gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.12,ease:'power2.out',scrollTrigger:IN(closePanel,'left 15%','left 0%')});",
+    "gsap.from('.place-sub, .place-text .cta',{y:20,opacity:0,stagger:.2,ease:'power2.out',scrollTrigger:IN(closePanel,'left 52%','left 8%')});")
+rep('<a class="cta" href="#conversar">Hablar directo →</a>', '<a class="cta" href="#conversar"><span>Hablar directo</span></a>')
+
 # ---------- script de pulido al final ----------
 rep('</body>', '<script id="pulido-20261221-js">\n' + js + '</script>\n</body>')
 dst.write_text(s, encoding='utf8')
