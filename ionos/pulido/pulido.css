@@ -203,13 +203,18 @@
 #s-es .e6-card:hover .f-core b{box-shadow:0 0 70px rgba(255,243,194,.62),6px 10px 18px rgba(8,3,6,.55),inset -3px -4px 8px rgba(150,120,60,.35)}
 
 #s-es .is-bento .e6-num{display:none}
-/* 2 · Conexión (décima ronda): dos aros en relieve, uno crema y uno vino, enlazados como eslabones. Sin tramas ni puntos. */
-#s-es .f-link{width:min(92%,250px);height:auto;overflow:visible}
-#s-es .f-link .ra,#s-es .f-link .rb{fill:none;stroke-width:17;opacity:var(--in,0);transition:transform 1.3s var(--ease) .55s,opacity .9s var(--ease) .55s}
-#s-es .f-link .ra{stroke:url(#flA);filter:url(#flSa);transform:translateX(calc((1 - var(--in,0))*-34px))}
-#s-es .f-link .rb{stroke:url(#flB);filter:url(#flSb);transform:translateX(calc((1 - var(--in,0))*34px))}
-#s-es .e6-card:hover .f-link .ra{transform:translateX(7px);transition-delay:0s}
-#s-es .e6-card:hover .f-link .rb{transform:translateX(-7px);transition-delay:0s}
+/* 2 · Conexión (ronda 11): dos formas en relieve que se funden en una sola, como gotas (el mismo gesto líquido del menú),
+   con el núcleo dorado justo donde se unen. */
+#s-es .f-link{width:min(94%,260px);height:auto;overflow:visible}
+#s-es .f-link .bl{transition:transform 1.5s var(--ease) .6s}
+#s-es .f-link .bl.l{transform:translateX(calc((1 - var(--in,0))*-30px))}
+#s-es .f-link .bl.r{transform:translateX(calc((1 - var(--in,0))*30px))}
+#s-es .f-link .nk{transform-box:fill-box;transform-origin:center;transform:scaleX(var(--in,0));transition:transform 1.2s var(--ease) 1.1s}
+#s-es .f-link .sh{opacity:var(--in,0);transition:opacity .9s var(--ease) .5s}
+#s-es .f-link .co{transform-box:fill-box;transform-origin:center;transform:scale(var(--in,0));transition:transform 1s var(--ease) 1.7s}
+#s-es .e6-card:hover .f-link .bl{transition-delay:0s}
+#s-es .e6-card:hover .f-link .bl.l{transform:translateX(9px)}
+#s-es .e6-card:hover .f-link .bl.r{transform:translateX(-9px)}
 
 /* 3 · Intercambio (décima ronda): un cuenco en relieve y dentro el disco dorado y el disco de vidrio, de tamaño distinto y en
    diagonal, para que no recuerde a ningún logo. Al pasar el cursor se cruzan un poco más. */
@@ -227,3 +232,55 @@
 #s-es .e6-card:hover .f-swap em{transform:translate(-9%,8%);transition-delay:0s}
 }
 @media(prefers-reduced-motion:reduce){#s-es .is-bento .e6-fig *{transition:none!important}}
+
+/* ===== Ronda 11: los diez íconos de Metacompetencias y Valores pasan al mismo neumorfismo de Mi esencia (formas en relieve
+   y hundidas del color de su tarjeta, y el dorado como único acento). Cada uno conserva la idea que ya dibujaba en línea. ===== */
+#s-dif .has-nm>canvas{visibility:hidden}
+#s-dif .nmf{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;--n1:#4d383a;--n2:#1a1211;--hl:rgba(255,236,226,.085);--sh:rgba(0,0,0,.68);--ed:rgba(255,240,230,.16)}
+#s-dif .media .tag{display:none}
+#s-dif .nm{position:relative;width:min(60%,236px);aspect-ratio:1}
+#s-dif .vart .nm{width:min(64%,210px)}
+#s-dif .nm>*,#s-dif .nm .p{position:absolute;opacity:var(--in,0);scale:calc(.6 + var(--in,0)*.4);
+  transition:opacity .9s var(--ease),scale 1.1s var(--ease),rotate 1.5s var(--ease),translate 1.2s var(--ease),border-radius 1.5s var(--ease),height 1s var(--ease),top 1s var(--ease);transition-delay:calc(var(--j,0)*150ms + 250ms)}
+#s-dif .nm .up{background:linear-gradient(145deg,var(--n1),var(--n2));box-shadow:-6px -6px 16px var(--hl),10px 14px 26px var(--sh),inset 1px 1px 0 var(--ed)}
+#s-dif .nm .dn{background:linear-gradient(145deg,var(--n2),var(--n1));box-shadow:inset 8px 10px 20px var(--sh),inset -6px -6px 14px var(--hl)}
+#s-dif .nm .au{background:radial-gradient(circle at 34% 28%,#FFFDF0,#FFF3C2 42%,#CDB67C 100%);box-shadow:0 0 34px rgba(255,243,194,.36),5px 8px 14px rgba(0,0,0,.55),inset -3px -4px 8px rgba(150,120,60,.35)}
+#s-dif .nm .o{border-radius:50%}
+#s-dif .nmf:hover .nm>*,#s-dif .vcard:hover .nm>*,#s-dif .media:hover .nm>*{transition-delay:0s}
+#s-dif .media,#s-dif .vcard{--hv:0}#s-dif .media:hover,#s-dif .vcard:hover{--hv:1}
+/* 1 Metacognición: marcos dentro de marcos que giran */
+#s-dif .nm-frames .q{inset:calc(var(--k)*10.5%);border-radius:22%;rotate:calc(var(--in,0)*var(--k)*(9deg + var(--hv)*7deg))}
+#s-dif .nm-frames .au{inset:43.5%}
+/* 2 Resiliencia: el disco roto que se une con vetas doradas */
+#s-dif .nm-kin .up{inset:5%}
+#s-dif .nm-kin svg{inset:5%;width:90%;height:90%;overflow:visible;filter:drop-shadow(0 0 5px rgba(255,243,194,.55))}
+#s-dif .nm-kin path{fill:none;stroke:#FFF3C2;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--in,0));transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--j)*170ms + 700ms)}
+/* 3 Inteligencia emocional: barras que se sintonizan */
+#s-dif .nm-wav .b{width:9%;left:calc(5.5% + var(--k)*13.4%);height:calc(var(--h)*1% + var(--hv)*(58% - var(--h)*1%));top:calc(50% - (var(--h)*.5% + var(--hv)*(29% - var(--h)*.5%)));border-radius:99px}
+/* 4 Pensamiento disruptivo: una retícula y la pieza que se sale de ella */
+#s-dif .nm-grid .d{width:13%;height:13%;left:calc(9% + var(--x)*23%);top:calc(9% + var(--y)*23%)}
+#s-dif .nm-grid .au{width:15%;height:15%;left:54%;top:31%;translate:calc(60% - var(--hv)*60%) calc(-60% + var(--hv)*60%)}
+/* 5 Gestión del cambio: el cuadrado que se vuelve círculo */
+#s-dif .nm-morph .dn{inset:6%;border-radius:20%}
+#s-dif .nm-morph .up{inset:24%;border-radius:calc(16% + var(--in,0)*34% - var(--hv)*34%)}
+#s-dif .nm-morph .au{inset:43.5%}
+/* 6 Pasión: una llama de capas desde un mismo centro */
+#s-dif .nm-flame .w{inset:24% 21% 8% 21%;rotate:45deg;opacity:1;scale:1}
+#s-dif .nm-flame .p{right:0;bottom:0;width:calc(100% - var(--k)*27%);height:calc(100% - var(--k)*27%);border-radius:6% 50% 50% 50%}
+#s-dif .nm-flame .au{width:26%;height:26%;border-radius:50%;right:10%;bottom:10%}
+/* 7 Humildad: base ancha, punta pequeña */
+#s-dif .nm-hum .s{height:15%;border-radius:99px;left:calc(50% - var(--w)*.5%);width:calc(var(--w)*1%);top:calc(22% + var(--k)*21% - var(--k)*var(--hv)*3%)}
+/* 8 Respeto: cada uno con su espacio, cerca sin invadirse */
+#s-dif .nm-res .h1{width:56%;height:56%;left:0;top:20%}#s-dif .nm-res .d1{width:32%;height:32%;left:12%;top:32%}
+#s-dif .nm-res .h2{width:40%;height:40%;right:0;top:30%;translate:calc(var(--hv)*-6%) 0}#s-dif .nm-res .d2{width:20%;height:20%;right:10%;top:40%;translate:calc(var(--hv)*-12%) 0}
+/* 9 Compromiso: dos aros que forman un ciclo sin fin, sujetos por un nudo dorado */
+#s-dif .nm-com .r{width:52%;height:52%;top:24%}#s-dif .nm-com .r.a{left:0}#s-dif .nm-com .r.b{right:0}
+#s-dif .nm-com .e{width:26%;height:26%;top:37%}#s-dif .nm-com .e.a{left:13%}#s-dif .nm-com .e.b{right:13%}
+#s-dif .nm-com .au{width:13%;height:13%;left:43.5%;top:43.5%;border-radius:32%;rotate:calc(45deg + var(--hv)*90deg)}
+/* 10 Solidaridad: uno al centro y los demás alrededor, en el mismo cuenco */
+#s-dif .nm-sol .dn{inset:1%}
+#s-dif .nm-sol .g{inset:0;opacity:1;scale:1;rotate:calc(var(--hv)*30deg)}
+#s-dif .nm-sol .p{width:13%;height:13%;border-radius:50%}
+#s-dif .nm-sol .c{inset:35%}
+#s-dif .nm-sol .au{inset:43.5%}
+@media(prefers-reduced-motion:reduce){#s-dif .nm *{transition:none!important}}
