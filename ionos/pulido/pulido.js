@@ -9,7 +9,7 @@ let queued=false;
 function paint(){queued=false;const vh=innerHeight;
   for(const el of seams){const top=el.getBoundingClientRect().top;
     if(top>vh*1.3||top<-vh*.3)continue;
-    const p=clamp((vh-top)/(vh*.6));
+    const p=clamp((vh-top)/(vh*(+el.dataset.r||.6)));
     el.style.setProperty('--k',(1-ease(p)).toFixed(4));
     el.style.setProperty('--k2',(1-ease(clamp(p*.82))).toFixed(4))}}
 if(seams.length&&!rm.matches){const ask=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
@@ -32,19 +32,32 @@ document.querySelectorAll('#s-dif a[href="#conversar"]').forEach(a=>a.addEventLi
 
 /* ===== Segunda ronda (21-dic) ===== */
 
-/* --- hero: progreso propio en dos fases (el nombre se abre; después sube la ola) --- */
+/* --- hero: el texto de apoyo se retira por pasos, el retrato va al centro y el nombre queda debajo --- */
 const hs=document.querySelector('#s-hero .hero-scene'),ht=document.querySelector('#s-hero .hero-track');
-if(hs&&ht&&!rm.matches){
-  const liq=document.createElement('div');liq.className='hero-liq';liq.setAttribute('aria-hidden','true');liq.innerHTML='<i></i><i></i>';hs.appendChild(liq);
-  let hq=false,last='';
+if(hs&&ht){
+  const name=hs.querySelector('.hero-name'),card=hs.querySelector('.hero-card');
+  const V=['--a','--f','--e1','--e2','--e3','--c'];let hq=false,last='';
+  const pic=card&&card.querySelector('img');
+  if(pic){const amb=document.createElement('div');amb.className='hero-amb';amb.setAttribute('aria-hidden','true');hs.prepend(amb);
+    const paint=()=>{amb.style.backgroundImage='url("'+pic.currentSrc+'")';requestAnimationFrame(()=>amb.classList.add('on'))};
+    pic.complete?paint():pic.addEventListener('load',paint,{once:true})}
+  const off=()=>rm.matches||ht.classList.contains('still')||ht.offsetHeight<innerHeight*1.5;
+  const measure=()=>{if(!name||!card)return;
+    const keep=V.map(v=>hs.style.getPropertyValue(v));V.forEach(v=>hs.style.setProperty(v,'0'));
+    const s=hs.getBoundingClientRect(),n=name.getBoundingClientRect(),k=card.getBoundingClientRect(),vh=s.height;
+    const kx=s.left+s.width/2-(k.left+k.width/2),ky=s.top+vh*.45-(k.top+k.height/2);
+    hs.style.setProperty('--kx',kx.toFixed(1)+'px');hs.style.setProperty('--ky',ky.toFixed(1)+'px');
+    hs.style.setProperty('--nx',(s.left+s.width/2-(n.left+n.width/2)).toFixed(1)+'px');
+    hs.style.setProperty('--ny',(s.top+vh*.855-(n.top+n.height/2)).toFixed(1)+'px');
+    V.forEach((v,i)=>hs.style.setProperty(v,keep[i]||'0'));last='';hero()};
   const hero=()=>{hq=false;const r=ht.getBoundingClientRect();if(r.bottom<-40)return;
-    const range=r.height-innerHeight,p=range>80?clamp(-r.top/range):0;
-    const q=ease(clamp(p/.6)),w=clamp((p-.48)/.52),r1=ease(clamp(w/.78)),r2=ease(clamp((w-.22)/.78));
-    const key=q.toFixed(4)+r1.toFixed(4)+r2.toFixed(4);if(key===last)return;last=key;
-    hs.style.setProperty('--q',q.toFixed(4));hs.style.setProperty('--r1',r1.toFixed(4));hs.style.setProperty('--r2',r2.toFixed(4))};
+    const u=off()?0:clamp(-r.top/innerHeight,0,3);
+    const vals=[ease(clamp((u-.26)/.44)),ease(clamp((u-.15)/.3)),clamp(u/.11),clamp((u-.035)/.11),clamp((u-.07)/.11),clamp((u-.95)/1)];
+    const key=vals.map(v=>v.toFixed(4)).join();if(key===last)return;last=key;
+    V.forEach((v,i)=>hs.style.setProperty(v,vals[i].toFixed(4)));hs.classList.toggle('is-away',vals[4]>.5)};
   const askH=()=>{if(!hq){hq=true;requestAnimationFrame(hero)}};
-  addEventListener('scroll',askH,{passive:true});addEventListener('resize',askH);
-  ht.addEventListener('transitionend',askH);new ResizeObserver(askH).observe(ht);hero()}
+  addEventListener('scroll',askH,{passive:true});addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(ht);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);measure()}
 
 /* --- menú: gota que fluye hasta el enlace bajo el cursor y vuelve a la página actual --- */
 const links=document.querySelector('#s-nav .nv .links');

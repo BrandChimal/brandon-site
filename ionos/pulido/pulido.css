@@ -9,13 +9,6 @@
 .bc-seam b{height:9vh;background:var(--c);transform:scaleY(var(--k,1))}
 @media(prefers-reduced-motion:reduce){.bc-seam{display:none}}
 
-/* Hero: línea que dice qué hago, sobre el botón */
-#s-hero .hero-bottom{bottom:10%;flex-direction:column;align-items:flex-start;gap:20px}
-#s-hero .hero-lead{margin:0;max-width:30ch;font:400 clamp(15px,1.15vw,18px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;
-  color:rgba(245,241,235,.92);text-shadow:0 1px 18px rgba(18,12,14,.55);animation:heroCta_hero .7s var(--ease) .1s both}
-#s-hero .hero-action{animation-delay:.28s}
-@media(prefers-reduced-motion:reduce){#s-hero .hero-lead{animation:none}}
-
 /* Lo que me hace diferente: nada encimado sobre el texto */
 #s-dif .watermark{display:none}
 #s-dif .eyebrow{border:0;background:rgba(255,243,194,.08)}
@@ -39,21 +32,6 @@
 /* Las uniones no deben tapar el final de la sección anterior */
 #s-lg .lg6{padding-bottom:calc(clamp(90px,14svh,160px) + 13vh)}
 #s-gm{padding-bottom:13vh}
-
-/* --- Hero: al bajar, el nombre sale hacia la izquierda en dos velocidades, el retrato se acerca y sube una ola --- */
-@media (min-width:900px) and (min-height:730px){#s-hero .hero-track{height:200svh}
-#s-es .e6{padding-top:0}}
-#s-hero .hero-scene{--q:0;--r1:0;--r2:0}
-#s-hero .name-back{transform:translate3d(calc(var(--q)*-56vw + var(--mx)*-14px),calc(var(--q)*-5vh + var(--my)*-8px),0);opacity:calc(1 - var(--q)*1.08)}
-#s-hero .name-front{transform:translate3d(calc(var(--q)*-92vw + var(--mx)*20px),calc(var(--q)*4vh + var(--my)*12px),0);opacity:calc(1 - var(--q)*1.08)}
-#s-hero .portrait-plane{transform:translate3d(calc(var(--mx)*8px),calc(var(--q)*-3vh + var(--my)*6px),0) scale(calc(1 + var(--q)*.2))}
-#s-hero .hero-bottom{transform:translate3d(0,calc(var(--q)*-80px),0);opacity:calc(1 - var(--q)*2.6)}
-#s-hero .progress-mark,#s-hero .motion-toggle{opacity:calc(1 - var(--r1)*3)}
-#s-hero .hero-liq{position:absolute;inset:0;z-index:11;pointer-events:none}
-#s-hero .hero-liq i{position:absolute;left:-8%;right:-8%;top:0;height:calc(100% + 26vh);border-radius:50% 50% 0 0/26vh 26vh 0 0;
-  background:#6B2D3C;transform:translate3d(0,calc((1 - var(--r1))*101svh - var(--r1)*26vh),0);will-change:transform}
-#s-hero .hero-liq i+i{background:#302229;transform:translate3d(0,calc((1 - var(--r2))*101svh - var(--r2)*26vh),0)}
-@media(prefers-reduced-motion:reduce){#s-hero .hero-liq{display:none}}
 
 /* Botón del hero: el relleno era crema sobre crema y no se veía */
 #s-hero .hero-action{transition:box-shadow .65s,transform .9s var(--ease),color .65s var(--ease)}
@@ -121,3 +99,45 @@
 #s-dif .place-sub{margin:3.5vh 0 0;font:400 clamp(16px,1.25vw,19px)/1.6 'Madani Arabic','Nunito Sans',sans-serif;letter-spacing:0;text-transform:none;color:rgba(245,241,235,.82)}
 .is-vertical #s-dif .place-text{width:84vw}
 .is-vertical #s-dif .place::after{display:none}
+
+/* ===== Tercera ronda (21-dic): hero con estructura nueva =====
+   Texto a la izquierda y retrato en tarjeta a la derecha. Al bajar, el texto de apoyo se retira por pasos,
+   el retrato va al centro y el nombre se coloca debajo; después Mi esencia sube como cortina con borde curvo.
+   Funciona con cualquier alto de ventana (antes se apagaba por debajo de 730 px). */
+#s-hero #inicio.hero-track{height:295svh}
+#s-hero #inicio .hero-scene{position:sticky;top:0;height:100svh;min-height:0;--a:0;--f:0;--e1:0;--e2:0;--e3:0;--c:0}
+#s-hero #inicio.hero-track.still{height:auto}
+#s-hero #inicio.still .hero-scene{position:relative;min-height:560px}
+#s-hero .scene-background{display:none}
+#s-hero .hero-amb{position:absolute;left:50%;top:50%;width:26vw;height:26svh;margin:-13svh 0 0 -13vw;z-index:-3;pointer-events:none;
+  background:center 30%/cover no-repeat;filter:blur(13px) saturate(.7) brightness(.66);transform:scale(4.6);opacity:0;transition:opacity 1.4s ease}
+#s-hero .hero-amb.on{opacity:1}
+#s-hero .progress-mark{display:none}
+#s-hero .hero-col{position:absolute;left:7vw;top:50%;width:min(40vw,620px);transform:translateY(-46%);z-index:4;display:flex;flex-direction:column;align-items:flex-start}
+#s-hero .hero-eyebrow{margin:0 0 3.2svh;opacity:calc(1 - var(--e1));transform:translate3d(calc(var(--e1)*-48px),0,0)}
+#s-hero .hero-eyebrow .hi{padding:9px 14px;border-radius:999px;background:rgba(255,243,194,.08);font:500 10.5px/1 'Cocomat Pro','Space Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:#E8DDB0}
+#s-hero .hero-name{margin:0;font:400 clamp(44px,4.3vw,64px)/1.04 'Outfit',sans-serif;letter-spacing:-.035em;color:#F3E7D7;white-space:nowrap;
+  transform:translate3d(calc(var(--a)*var(--nx,0px)),calc(var(--f)*var(--ny,0px) - var(--c)*9svh),0);will-change:transform}
+#s-hero .hero-name .w{display:inline-block}
+#s-hero .hero-lead{margin:3svh 0 0;max-width:34ch;font:400 clamp(16px,1.3vw,20px)/1.55 'Madani Arabic','Nunito Sans',sans-serif;color:rgba(245,241,235,.92);
+  opacity:calc(1 - var(--e2));transform:translate3d(calc(var(--e2)*-48px),0,0)}
+#s-hero .hero-go{margin-top:4.2svh;opacity:calc(1 - var(--e3));transform:translate3d(calc(var(--e3)*-48px),0,0)}
+#s-hero .hero-scene.is-away .hero-go{pointer-events:none}
+#s-hero .hero-action{animation:none}
+#s-hero .hi{display:inline-block;animation:bcHeroIn .95s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i,0)*.15s) both}
+#s-hero .hero-name .hi{animation-delay:calc(.38s + var(--w,0)*.09s)}
+@keyframes bcHeroIn{from{opacity:0;filter:blur(12px);transform:translate3d(0,22px,0)}to{opacity:1;filter:blur(0);transform:none}}
+#s-hero .hero-card{position:absolute;right:9vw;top:50%;width:min(58svh,36vw);aspect-ratio:4/5;margin-top:calc(min(58svh,36vw)*-.625 + 2svh);z-index:3;
+  transform:translate3d(calc(var(--a)*var(--kx,0px) + var(--mx)*-10px),calc(var(--f)*var(--ky,0px) + var(--my)*-8px - var(--c)*9svh),0) scale(calc(1 - var(--f)*.16));will-change:transform}
+#s-hero .hero-card-in{width:100%;height:100%;border-radius:36px;overflow:hidden;box-shadow:0 50px 90px -42px rgba(18,8,13,.9),0 18px 40px -24px rgba(18,8,13,.6);
+  animation:bcCardIn 1.3s cubic-bezier(.22,1,.36,1) .35s both}
+#s-hero .hero-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 28%;transform:scale(calc(1.14 - var(--a)*.1));will-change:transform}
+@keyframes bcCardIn{from{opacity:0;transform:translate3d(0,44px,0) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+/* Mi esencia sube encima del hero fijo; su primera tarjeta llega pegada a la cortina */
+.bc-seam.hero-seam{margin-top:-100svh}
+#s-hero:has(.hero-track.still)+.bc-seam.hero-seam{margin-top:0}
+#s-es{position:relative;z-index:6}
+#s-es .e6{padding-top:8svh}
+@media (max-height:519px){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:520px}.bc-seam.hero-seam{margin-top:0}}
+@media(prefers-reduced-motion:reduce){#s-hero #inicio.hero-track{height:auto}#s-hero #inicio .hero-scene{position:relative;min-height:560px}
+  #s-hero .hi,#s-hero .hero-card-in{animation:none}#s-hero .hero-name,#s-hero .hero-card,#s-hero .hero-card img{transform:none!important}}
